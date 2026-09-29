@@ -16,6 +16,8 @@ import {
   Zap,
 } from 'lucide-react';
 import PageLayout from '../components/layout/PageLayout';
+import KPICard from '../components/ui/KPICard';
+import ProvenanceBadge from '../components/ui/ProvenanceBadge';
 import { useScenario } from '../context/ScenarioContext';
 
 export default function EquipmentIntelligence() {
@@ -53,55 +55,47 @@ export default function EquipmentIntelligence() {
       <div className="space-y-6">
         {/* KPI Metric Strip */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="p-4 rounded-2xl bg-[#131720] border border-[#262F3D] shadow-card">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-slate-400">FLEET AVAILABILITY</span>
-              <Truck size={16} className="text-[#C7B59F]" />
-            </div>
-            <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-display font-bold text-white">88.4%</span>
-              <span className="text-[11px] font-mono text-emerald-400">+1.2% Target</span>
-            </div>
-            <p className="text-[10px] text-slate-500 mt-1">7 Heavy Mining Assets Active</p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-[#131720] border border-[#262F3D] shadow-card">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-slate-400">AVERAGE HEALTH</span>
-              <Gauge size={16} className="text-emerald-400" />
-            </div>
-            <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-display font-bold text-white">{avgHealth}%</span>
-              <span className={`text-[11px] font-mono ${avgHealth < 75 ? 'text-rose-400' : 'text-emerald-400'}`}>
-                {avgHealth < 75 ? 'Degraded' : 'Nominal'}
-              </span>
-            </div>
-            <p className="text-[10px] text-slate-500 mt-1">Vibration & Temperature Weighted</p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-[#131720] border border-[#262F3D] shadow-card">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-slate-400">CRITICAL ANOMALIES</span>
-              <AlertTriangle size={16} className="text-rose-400" />
-            </div>
-            <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-display font-bold text-rose-400">{criticalCount}</span>
-              <span className="text-[11px] font-mono text-amber-400">{warningCount} Warning</span>
-            </div>
-            <p className="text-[10px] text-slate-500 mt-1">Actionable Predictive Tickets</p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-[#131720] border border-[#262F3D] shadow-card">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-slate-400">DOWNTIME AVOIDED</span>
-              <ShieldCheck size={16} className="text-[#C7B59F]" />
-            </div>
-            <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-display font-bold text-[#E8DFD1]">₹79.8 L</span>
-              <span className="text-[11px] font-mono text-emerald-400">Annual Est.</span>
-            </div>
-            <p className="text-[10px] text-slate-500 mt-1">28 Major Overhauls Prevented</p>
-          </div>
+          <KPICard
+            title="Fleet Availability"
+            value="88.4%"
+            unit="Operational"
+            context="7 Heavy Mining Assets Active"
+            variant="healthy"
+            icon={Truck}
+            provenanceTier="observed"
+            source="Real-Time CAN-bus Haulage Stream"
+          />
+          <KPICard
+            title="Average Health Index"
+            value={String(avgHealth)}
+            unit="%"
+            context="Vibration & Thermal Weighted"
+            variant={avgHealth < 75 ? 'danger' : 'healthy'}
+            icon={Gauge}
+            provenanceTier="prediction"
+            source="RandomForest Asset Degradation (R²=0.88)"
+          />
+          <KPICard
+            title="Critical Anomalies"
+            value={String(criticalCount)}
+            unit="Tickets"
+            context={`${warningCount} in Warning Threshold`}
+            variant="danger"
+            icon={AlertTriangle}
+            provenanceTier="observed"
+            source="Vibration FFT Anomaly Thresholds"
+          />
+          <KPICard
+            title="Downtime Cost Avoided"
+            value="₹79.8 L"
+            uncertainty="± ₹12.4 L"
+            unit="Annualized"
+            context="28 Major Overhauls Prevented"
+            variant="mineral"
+            icon={ShieldCheck}
+            provenanceTier="simulation"
+            source="Fleet Maintenance Cost Sensitivity Model"
+          />
         </div>
 
         {/* Filter Controls & Anomaly Injection Demonstration Banner */}

@@ -18,6 +18,7 @@ import { useScenario } from '../context/ScenarioContext';
 import KPICard from '../components/ui/KPICard';
 import Drawer from '../components/ui/Drawer';
 import StatusBadge from '../components/ui/StatusBadge';
+import ProvenanceBadge from '../components/ui/ProvenanceBadge';
 import Button from '../components/ui/Button';
 import { Link } from 'react-router-dom';
 
@@ -33,11 +34,14 @@ export default function RiskIntelligence() {
       title: 'Excavator EX-04 Hydraulic Pump Cavitation',
       affectedBlock: 'Block B Bench 3',
       probability: 88,
-      impact: '3.8 kt Shortfall / Day',
+      impact: '3.8 ± 0.4 kt / Day',
       timeHorizon: '2–4 Days',
       status: 'CRITICAL',
       severity: 'HIGH',
       icon: Wrench,
+      provenanceTier: 'observed',
+      source: 'CAN-bus High-Frequency Telemetry',
+      validationMetric: 'Vibration Kurtosis Z-Score: +3.8σ',
       description: 'Secondary telemetry sensors show rapid vibration spike and hydraulic pressure loss in primary loading shovel.',
       contributingFactors: [
         'Exceeded scheduled 250hr fluid maintenance window by 36 hours.',
@@ -46,7 +50,6 @@ export default function RiskIntelligence() {
       ],
       predictedOutcome: 'Catastrophic hydraulic lockup causing full 18-hour bench shutdown within 48 hours.',
       recommendedMitigation: 'Reassign standby shovel EX-02 immediately from waste overburden; route EX-04 to workshop bay 2.',
-      confidence: 93.4,
       owner: 'Maintenance Supt. K. Deshmukh',
     },
     {
@@ -55,11 +58,14 @@ export default function RiskIntelligence() {
       title: 'Monsoon Surcharge on Southern Haul Road Ramp',
       affectedBlock: 'South Portal Access Ramp',
       probability: 76,
-      impact: '2.4 kt Extraction Drag',
+      impact: '2.4 ± 0.3 kt Drag',
       timeHorizon: '12–24 Hours',
       status: 'WARNING',
       severity: 'MEDIUM',
       icon: CloudRain,
+      provenanceTier: 'satellite',
+      source: 'NASA GPM IMERG & IMD Radar',
+      validationMetric: 'Precipitation Forecast: 45 mm / 24h',
       description: 'IMD doppler radar and local weather telemetry forecast 45mm rainfall over next 24 hours causing clay saturation.',
       contributingFactors: [
         'Drainage ditch culvert C-3 partially choked with silt.',
@@ -68,7 +74,6 @@ export default function RiskIntelligence() {
       ],
       predictedOutcome: 'Loaded haul trucks (40T) experience traction slip; haul cycle time increases from 14min to 26min.',
       recommendedMitigation: 'Deploy grader G-01 with aggregate roadbed dressing; activate auxiliary diesel sump pump P-2.',
-      confidence: 89.0,
       owner: 'Civil & Drainage Eng. S. Patil',
     },
     {
@@ -82,6 +87,9 @@ export default function RiskIntelligence() {
       status: 'WARNING',
       severity: 'MEDIUM',
       icon: Zap,
+      provenanceTier: 'government',
+      source: 'DGMS Circular No. 2 of 2010',
+      validationMetric: 'Statutory 280m Vibration Buffer Clearance',
       description: 'Statutory proximity alert triggered due to public road 280m buffer zone requiring specialized vibration damping.',
       contributingFactors: [
         'Seismograph monitoring requirement mandated by DGMS circular.',
@@ -89,7 +97,6 @@ export default function RiskIntelligence() {
       ],
       predictedOutcome: 'Primary ore face fragmentation postponed by 72 hours, depleting surge ore stockpile.',
       recommendedMitigation: 'Submit electronic wave-timing blast sequence simulation to DGMS area director for expedited waiver.',
-      confidence: 91.2,
       owner: 'Blasting Officer R. Verma',
     },
     {
@@ -98,11 +105,14 @@ export default function RiskIntelligence() {
       title: 'Localized Grade Thinning on Eastern Boundary',
       affectedBlock: 'Block C (Fault Contact)',
       probability: 45,
-      impact: '1.2 kt Grade Dilution',
+      impact: '1.2 ± 0.2 kt Grade Dilution',
       timeHorizon: '7–14 Days',
       status: 'MONITORING',
       severity: 'LOW',
       icon: Layers,
+      provenanceTier: 'prediction',
+      source: '3D Ordinary Kriging Model',
+      validationMetric: 'Kriging Variance: σ² = 0.28% Mn',
       description: 'Core assay from infill hole DP-G06 indicates sudden pinching of braunite ore lens near regional transverse shear fault.',
       contributingFactors: [
         'Complex post-depositional Sausar folding.',
@@ -110,7 +120,6 @@ export default function RiskIntelligence() {
       ],
       predictedOutcome: 'Run-of-mine ore grade drops from 42% to 33% Mn if blended without selective sorting.',
       recommendedMitigation: 'Execute 3 short reverse-circulation infill holes at 25m grid spacing to map fold hinge.',
-      confidence: 84.5,
       owner: 'Chief Geologist A. Banerjee',
     },
     {
@@ -119,11 +128,14 @@ export default function RiskIntelligence() {
       title: 'Railway Siding Rake Bottleneck at Tirodi Railhead',
       affectedBlock: 'Dispatch Siding 2',
       probability: 58,
-      impact: '₹42 Lakh Demurrage Risk',
+      impact: '₹42 L Demurrage Risk',
       timeHorizon: '5 Days',
       status: 'WARNING',
       severity: 'MEDIUM',
       icon: Truck,
+      provenanceTier: 'simulation',
+      source: 'PuLP MILP Siding Dispatch Solver',
+      validationMetric: 'Stockpile Volumetric Capacity: 92%',
       description: 'Indian Railways BOXN rake allocation delayed due to central freight corridor maintenance.',
       contributingFactors: [
         'Siding stockpile approaching 92% maximum volumetric capacity.',
@@ -131,7 +143,6 @@ export default function RiskIntelligence() {
       ],
       predictedOutcome: 'Ore trucks forced to queue on mine access road, creating dispatch gridlock.',
       recommendedMitigation: 'Divert 8,000 tons of high-carbon ferromanganese grade ore to auxiliary siding yard B via road transport.',
-      confidence: 88.0,
       owner: 'Dispatch Supt. M. Khan',
     },
   ];
@@ -185,33 +196,42 @@ export default function RiskIntelligence() {
           context="Immediate operational focus"
           variant="danger"
           icon={AlertTriangle}
+          provenanceTier="observed"
+          source="Multi-Sensor Pit SCADA & Extensometer"
         />
         <KPICard
           title="Shortfall At Risk"
           value="4.2"
           unit="kt"
+          uncertainty="± 0.4 kt"
           trend={{ value: "-8.9% of target", positive: false }}
           context="Without proactive mitigation"
           variant="warning"
           icon={TrendingDown}
+          provenanceTier="simulation"
+          source="Monte Carlo Fleet Sensitivity (10k runs)"
         />
         <KPICard
           title="Lead Time Horizon"
           value="2–4"
           unit="Days"
-          trend={{ value: "Window to intervene", positive: true }}
+          trend={{ value: "Intervention Window", positive: true }}
           context="Sufficient for fleet rerouting"
           variant="intelligence"
           icon={Clock}
+          provenanceTier="prediction"
+          source="Markov State Transition Pipeline"
         />
         <KPICard
-          title="Mitigation Readines"
-          value="87"
-          unit="%"
+          title="Mitigation Readiness"
+          value="5 / 5"
+          unit="SOPs Active"
           trend={{ value: "Actions Available", positive: true }}
-          context="5 prescriptive protocols ready"
+          context="5 prescriptive protocols verified"
           variant="healthy"
           icon={ShieldAlert}
+          provenanceTier="observed"
+          source="MOIL Standard Operating Procedures"
         />
       </div>
 
@@ -253,7 +273,10 @@ export default function RiskIntelligence() {
                         </div>
                         <div>
                           <div className="font-bold text-white text-xs">{risk.title}</div>
-                          <div className="text-[10px] text-slate-500">{risk.id} • {risk.category}</div>
+                          <div className="flex items-center gap-2 mt-0.5">
+                            <span className="text-[10px] text-slate-500">{risk.id} • {risk.category}</span>
+                            <ProvenanceBadge tier={risk.provenanceTier} size="xs" showLabel={false} />
+                          </div>
                         </div>
                       </div>
                     </td>
@@ -331,9 +354,20 @@ export default function RiskIntelligence() {
                 <span className="text-slate-200 font-bold">{selectedRisk.timeHorizon}</span>
               </div>
               <div className="bg-[#121824] p-3 rounded-[8px] border border-[#1C2536]">
-                <span className="text-slate-400 text-[10px] block">MODEL CONFIDENCE</span>
-                <span className="text-emerald-400 font-bold">{selectedRisk.confidence}%</span>
+                <span className="text-slate-400 text-[10px] block">PROVENANCE TIER</span>
+                <div className="flex items-center gap-1.5 mt-1">
+                  <ProvenanceBadge tier={selectedRisk.provenanceTier} size="xs" />
+                </div>
               </div>
+            </div>
+
+            {/* Scientific Source & Validation */}
+            <div className="bg-[#121824] p-3 rounded-[8px] border border-[#1C2536] space-y-1">
+              <span className="text-[10px] font-semibold text-sky-400 uppercase tracking-wider block">
+                Empirical Validation & Data Source
+              </span>
+              <div className="text-slate-200 text-xs font-mono font-semibold">{selectedRisk.source}</div>
+              <div className="text-[11px] text-emerald-400 font-mono">{selectedRisk.validationMetric}</div>
             </div>
 
             {/* Contributing Factors */}

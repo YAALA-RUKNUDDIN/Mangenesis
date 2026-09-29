@@ -33,6 +33,7 @@ import AIIntelligence from './pages/AIIntelligence';
 import AuditLog from './pages/AuditLog';
 import ROIDashboard from './pages/ROIDashboard';
 import AlertCenter from './pages/AlertCenter';
+import DataSources from './pages/DataSources';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -64,6 +65,7 @@ function App() {
           <Route path="/about" element={<PublicLayout><AboutPage /></PublicLayout>} />
           <Route path="/methodology" element={<PublicLayout><MethodologyPage /></PublicLayout>} />
           <Route path="/technology" element={<PublicLayout><TechnologyPage /></PublicLayout>} />
+          <Route path="/data-sources" element={<PublicLayout><DataSources /></PublicLayout>} />
           <Route path="/contact" element={<PublicLayout><ContactPage /></PublicLayout>} />
 
           {/* ===================== AUTHENTICATED APPLICATION ===================== */}
@@ -76,6 +78,7 @@ function App() {
           <Route path="/app/recommendations" element={<AppLayout><ActionCenter /></AppLayout>} />
           <Route path="/app/reports" element={<AppLayout><ReportsPage /></AppLayout>} />
           <Route path="/app/data-health" element={<AppLayout><DataHealthPage /></AppLayout>} />
+          <Route path="/app/data-sources" element={<AppLayout><DataSources /></AppLayout>} />
           <Route path="/app/settings" element={<AppLayout><SettingsPage /></AppLayout>} />
 
           {/* Specialized Modules */}

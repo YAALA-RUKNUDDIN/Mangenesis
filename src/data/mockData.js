@@ -431,6 +431,7 @@ export const navItems = [
   { id: 'action-center', label: 'Action Center', path: '/action-center', category: 'Decision Engine' },
   { id: 'alert-center', label: 'Alert Center', path: '/alert-center', category: 'Decision Engine' },
   { id: 'roi-dashboard', label: 'ROI & Cost-Benefit', path: '/roi-dashboard', category: 'Governance & Value' },
+  { id: 'data-sources', label: 'Data Sources & Provenance', path: '/app/data-sources', category: 'Governance & Value' },
   { id: 'audit-log', label: 'Audit Trail', path: '/audit-log', category: 'Governance & Value' },
   { id: 'architecture', label: 'System Architecture', path: '/architecture', category: 'Governance & Value' },
 ];

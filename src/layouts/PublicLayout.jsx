@@ -26,6 +26,7 @@ export default function PublicLayout({ children }) {
     { label: 'Overview', path: '/' },
     { label: 'Methodology', path: '/methodology' },
     { label: 'Technology', path: '/technology' },
+    { label: 'Data Sources', path: '/data-sources' },
     { label: 'About', path: '/about' },
     { label: 'Contact', path: '/contact' },
   ];
@@ -170,6 +171,7 @@ export default function PublicLayout({ children }) {
             <ul className="space-y-2 text-xs font-mono text-slate-400">
               <li><Link to="/methodology" className="hover:text-amber-400">End-to-End Pipeline</Link></li>
               <li><Link to="/technology" className="hover:text-amber-400">Geospatial + AI Architecture</Link></li>
+              <li><Link to="/data-sources" className="hover:text-amber-400">Verified Data Repositories</Link></li>
               <li><Link to="/app/data-health" className="hover:text-amber-400">Data Lineage & Telemetry</Link></li>
               <li><Link to="/about" className="hover:text-amber-400">Problem Statement Compliance</Link></li>
             </ul>

@@ -12,6 +12,8 @@ import {
   MapPin,
 } from 'lucide-react';
 import PageLayout from '../components/layout/PageLayout';
+import KPICard from '../components/ui/KPICard';
+import ProvenanceBadge from '../components/ui/ProvenanceBadge';
 import { useScenario } from '../context/ScenarioContext';
 
 export default function SafetyIntelligence() {
@@ -45,55 +47,47 @@ export default function SafetyIntelligence() {
       <div className="space-y-6">
         {/* Top Safety Metric Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="p-4 rounded-2xl bg-[#131720] border border-[#262F3D] shadow-card">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-slate-400">DGMS COMPLIANCE</span>
-              <ShieldCheck size={16} className="text-emerald-400" />
-            </div>
-            <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-display font-bold text-white">100%</span>
-              <span className="text-[11px] font-mono text-emerald-400">Audit Ready</span>
-            </div>
-            <p className="text-[10px] text-slate-500 mt-1">MMR 1961 Bench Safety Standards</p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-[#131720] border border-[#262F3D] shadow-card">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-slate-400">ACTIVE HAZARDS</span>
-              <AlertTriangle size={16} className="text-amber-400" />
-            </div>
-            <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-display font-bold text-amber-300">
-                {hazards.filter((h) => h.status === 'ACTIVE').length}
-              </span>
-              <span className="text-[11px] font-mono text-slate-400">Total 4</span>
-            </div>
-            <p className="text-[10px] text-slate-500 mt-1">Under Real-Time Radar Extensometer</p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-[#131720] border border-[#262F3D] shadow-card">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-slate-400">BLAST EXCLUSION</span>
-              <Radio size={16} className="text-rose-400" />
-            </div>
-            <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-display font-bold text-rose-400">500m</span>
-              <span className="text-[11px] font-mono text-emerald-400">Geofence Clear</span>
-            </div>
-            <p className="text-[10px] text-slate-500 mt-1">Sector D-09 Blast Scheduled 13:00</p>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-[#131720] border border-[#262F3D] shadow-card">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-slate-400">MAX DISPLACEMENT</span>
-              <Clock size={16} className="text-slate-400" />
-            </div>
-            <div className="mt-2 flex items-baseline gap-2">
-              <span className="text-2xl font-display font-bold text-white">4.8 mm/d</span>
-              <span className="text-[11px] font-mono text-amber-400">Warning Limit</span>
-            </div>
-            <p className="text-[10px] text-slate-500 mt-1">North Ridge Bench Level +12m</p>
-          </div>
+          <KPICard
+            title="DGMS Compliance"
+            value="100%"
+            unit="Audit Ready"
+            context="MMR 1961 Bench Standards"
+            variant="healthy"
+            icon={ShieldCheck}
+            provenanceTier="government"
+            source="Mines Act 1952 / MMR 1961"
+          />
+          <KPICard
+            title="Active Hazards"
+            value={String(hazards.filter((h) => h.status === 'ACTIVE').length)}
+            unit="Monitored"
+            context="4 pit sectors under radar"
+            variant="warning"
+            icon={AlertTriangle}
+            provenanceTier="observed"
+            source="GroundProbe In-Pit Radar"
+          />
+          <KPICard
+            title="Blast Exclusion Zone"
+            value="500"
+            unit="m"
+            context="Sector D-09 Blast Geofence"
+            variant="danger"
+            icon={Radio}
+            provenanceTier="government"
+            source="DGMS Circular No. 2 of 2010"
+          />
+          <KPICard
+            title="Max Displacement"
+            value="4.8"
+            unit="mm/d"
+            uncertainty="± 0.3 mm/d"
+            context="North Ridge Bench Level +12m"
+            variant="warning"
+            icon={Clock}
+            provenanceTier="observed"
+            source="SSR-XT Extensometer InSAR"
+          />
         </div>
 
         {/* Active Safety Hazards Grid */}
@@ -131,17 +125,20 @@ export default function SafetyIntelligence() {
                       </div>
                     </div>
 
-                    <span
-                      className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-md border ${
-                        isCritical
-                          ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
-                          : isHigh
-                          ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
-                          : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                      }`}
-                    >
-                      {hazard.severity}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <ProvenanceBadge tier="observed" size="xs" />
+                      <span
+                        className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-md border ${
+                          isCritical
+                            ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+                            : isHigh
+                            ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                            : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                        }`}
+                      >
+                        {hazard.severity}
+                      </span>
+                    </div>
                   </div>
 
                   {/* Sensor Reading vs Threshold */}

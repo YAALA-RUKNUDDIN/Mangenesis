@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Activity,
   CheckCircle2,
@@ -12,6 +13,7 @@ import {
   Truck,
   ShieldCheck,
   Server,
+  ArrowRight,
 } from 'lucide-react';
 import { useScenario } from '../context/ScenarioContext';
 import KPICard from '../components/ui/KPICard';
@@ -130,15 +132,22 @@ export default function DataHealthPage() {
           </p>
         </div>
 
-        <Button
-          size="sm"
-          variant="secondary"
-          icon={RefreshCw}
-          loading={refreshing}
-          onClick={handleRefresh}
-        >
-          Re-poll All Pipelines
-        </Button>
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <Link to="/app/data-sources">
+            <Button size="sm" variant="primary" icon={Database}>
+              Public Repositories
+            </Button>
+          </Link>
+          <Button
+            size="sm"
+            variant="secondary"
+            icon={RefreshCw}
+            loading={refreshing}
+            onClick={handleRefresh}
+          >
+            Re-poll Pipelines
+          </Button>
+        </div>
       </div>
 
       {/* Aggregate Reliability KPIs */}
@@ -150,6 +159,8 @@ export default function DataHealthPage() {
           context="Zero data ingestion loss"
           variant="healthy"
           icon={CheckCircle2}
+          provenanceTier="observed"
+          source="Multi-Channel Health Monitoring"
         />
         <KPICard
           title="Average Ingestion Latency"
@@ -158,6 +169,8 @@ export default function DataHealthPage() {
           context="Edge-to-Dashboard telemetry"
           variant="intelligence"
           icon={Activity}
+          provenanceTier="observed"
+          source="Edge SCADA Telemetry Stream"
         />
         <KPICard
           title="Data Completeness"
@@ -166,13 +179,17 @@ export default function DataHealthPage() {
           context="Verified ground truth coverage"
           variant="mineral"
           icon={Database}
+          provenanceTier="government"
+          source="GSI & MOIL Statutory Repositories"
         />
         <KPICard
-          title="Active Edge Nodes"
+          title="Active Edge Streams"
           value="6"
           unit="Pipelines"
           context="All nodes synchronized"
           icon={Server}
+          provenanceTier="observed"
+          source="6 Real-Time Ingestion Daemons"
         />
       </div>
 

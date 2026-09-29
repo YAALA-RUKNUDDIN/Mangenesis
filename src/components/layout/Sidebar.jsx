@@ -17,6 +17,7 @@ import {
   History,
   Network,
   ShieldCheck,
+  Database,
 } from 'lucide-react';
 import { navItems } from '../../data/mockData';
 import { useScenario } from '../../context/ScenarioContext';
@@ -35,6 +36,7 @@ const iconMap = {
   'action-center': Zap,
   'alert-center': Bell,
   'roi-dashboard': CircleDollarSign,
+  'data-sources': Database,
   'audit-log': History,
   'architecture': Network,
 };
@@ -53,6 +55,7 @@ const iconThemeMap = {
   'action-center': { from: '#EAB308', to: '#FDE047', glow: 'rgba(234, 179, 8, 0.35)' },
   'alert-center': { from: '#F97316', to: '#FB923C', glow: 'rgba(249, 115, 22, 0.35)' },
   'roi-dashboard': { from: '#10B981', to: '#34D399', glow: 'rgba(16, 185, 129, 0.35)' },
+  'data-sources': { from: '#34D399', to: '#6EE7B7', glow: 'rgba(52, 211, 153, 0.35)' },
   'audit-log': { from: '#94A3B8', to: '#CBD5E1', glow: 'rgba(148, 163, 184, 0.35)' },
   'architecture': { from: '#64748B', to: '#94A3B8', glow: 'rgba(100, 116, 139, 0.35)' },
 };

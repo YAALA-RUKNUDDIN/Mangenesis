@@ -22,6 +22,7 @@ import KPICard from '../components/ui/KPICard';
 import DataTable from '../components/ui/DataTable';
 import Drawer from '../components/ui/Drawer';
 import StatusBadge from '../components/ui/StatusBadge';
+import ProvenanceBadge from '../components/ui/ProvenanceBadge';
 import Button from '../components/ui/Button';
 import MineMap from '../components/maps/MineMap';
 
@@ -342,9 +343,14 @@ export default function DrillingAnalytics() {
       ),
     },
     {
-      header: 'Confidence',
-      key: 'confidence',
-      render: (val) => <span className="font-mono text-emerald-400">{val}%</span>,
+      header: 'Core Recovery',
+      key: 'core_recovery',
+      render: (val) => <span className="font-mono text-emerald-400 font-semibold">{val}</span>,
+    },
+    {
+      header: 'RQD Index',
+      key: 'rqd',
+      render: (val) => <span className="font-mono text-sky-400">{val}</span>,
     },
     {
       header: 'Status',
@@ -415,11 +421,55 @@ export default function DrillingAnalytics() {
 
       {/* Top 5 Metrics (Section 31) */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <KPICard title="Total Drillholes" value={String(totalHoles)} unit="Collars" context="In active mine database" icon={Drill} />
-        <KPICard title="Active Rigs" value={String(activeRigsCount)} unit="Operating" context="Diamond core rigs" variant="warning" icon={Drill} />
-        <KPICard title="Average Depth" value={String(avgDepth)} unit="m" context="Bench depth target" icon={Layers} />
-        <KPICard title="Average Grade" value={String(avgGrade)} unit="% Mn" context="Composite assay" variant="mineral" icon={TrendingUp} />
-        <KPICard title="High-Grade Intercepts" value={String(highGradeCount)} unit="Veins" context="Grade > 40% Mn" variant="intelligence" icon={ShieldCheck} />
+        <KPICard
+          title="Total Drillholes"
+          value={String(totalHoles)}
+          unit="Collars"
+          context="UNFC G1 Grid"
+          icon={Drill}
+          provenanceTier="government"
+          source="GSI NGDR Borehole Archive"
+        />
+        <KPICard
+          title="Active Core Rigs"
+          value={String(activeRigsCount)}
+          unit="Operating"
+          context="Diamond core wireline"
+          variant="warning"
+          icon={Drill}
+          provenanceTier="observed"
+          source="Daily Shift Rig Log"
+        />
+        <KPICard
+          title="Average Depth"
+          value={String(avgDepth)}
+          unit="m"
+          context="Drilled horizon"
+          icon={Layers}
+          provenanceTier="observed"
+          source="Driller Core Depth Record"
+        />
+        <KPICard
+          title="Average Grade"
+          value={String(avgGrade)}
+          unit="% Mn"
+          uncertainty="± 1.2% Mn"
+          context="NABL certified"
+          variant="mineral"
+          icon={TrendingUp}
+          provenanceTier="government"
+          source="NABL Certified Wet Assays"
+        />
+        <KPICard
+          title="High-Grade Intercepts"
+          value={String(highGradeCount)}
+          unit="Veins"
+          context="Cutoff > 40% Mn"
+          variant="intelligence"
+          icon={ShieldCheck}
+          provenanceTier="observed"
+          source="Commercial Grade Seams"
+        />
       </div>
 
       {/* Main Visualizations Split: Spatial Collars Map vs Depth Profile */}
@@ -499,7 +549,14 @@ export default function DrillingAnalytics() {
         onClose={() => setSelectedHole(null)}
         title={selectedHole ? `${selectedHole.id} Core Log` : ''}
         subtitle={selectedHole ? selectedHole.block : ''}
-        badge={selectedHole ? <StatusBadge status="healthy" label={selectedHole.status} size="xs" /> : null}
+        badge={
+          selectedHole ? (
+            <div className="flex items-center gap-1.5">
+              <StatusBadge status="healthy" label={selectedHole.status} size="xs" />
+              <ProvenanceBadge tier={selectedHole.userUploaded ? 'user' : 'government'} size="xs" />
+            </div>
+          ) : null
+        }
       >
         {selectedHole && (
           <div className="space-y-4 font-mono text-xs">
