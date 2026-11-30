@@ -40,10 +40,10 @@ export default function GlobalBackgroundCanvas() {
     const colors = new Float32Array(particleCount * 3);
     const scales = new Float32Array(particleCount);
 
-    // Palette: Deep Obsidian, Warm Sand (#C7B59F), Neon Cyan (#06B6D4), Manganese Violet (#A855F7)
-    const colorA = new THREE.Color('#C7B59F');
-    const colorB = new THREE.Color('#06B6D4');
-    const colorC = new THREE.Color('#A855F7');
+    // Palette: Warm Mineral Sand (#C7A97C), Survey Steel (#5B8BA3), Braunite Ochre (#D48A29)
+    const colorA = new THREE.Color('#C7A97C');
+    const colorB = new THREE.Color('#5B8BA3');
+    const colorC = new THREE.Color('#D48A29');
 
     for (let i = 0; i < particleCount; i++) {
       positions[i * 3] = (Math.random() - 0.5) * 600;

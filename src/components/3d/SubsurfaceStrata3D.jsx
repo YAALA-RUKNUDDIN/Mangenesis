@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { Layers, Sparkles, Eye, Compass, RefreshCw, ZoomIn, Info } from 'lucide-react';
+import { Layers, Eye, Compass, RefreshCw, ZoomIn, Info } from 'lucide-react';
 
 /**
  * SubsurfaceStrata3D:
@@ -291,11 +291,11 @@ export default function SubsurfaceStrata3D({
       {/* Top HUD Controls Overlay (OriginKit / Lightwind Style) */}
       <div className="absolute top-4 inset-x-4 flex flex-wrap items-center justify-between gap-3 pointer-events-none z-10">
         <div className="flex items-center gap-2 bg-[#131824]/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/10 shadow-lg pointer-events-auto">
-          <div className="w-2.5 h-2.5 rounded-full bg-purple-400 animate-ping" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#D48A29]" />
           <span className="text-xs font-bold text-white font-mono uppercase tracking-wider">
-            3D Subsurface Strata & Ore Body Explorer
+            3D Subsurface Strata &amp; Ore Body Explorer
           </span>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#D48A29]/15 text-[#E6A852] border border-[#D48A29]/35">
             VOLUMETRIC
           </span>
         </div>
@@ -341,7 +341,7 @@ export default function SubsurfaceStrata3D({
             onClick={() => setActiveLayerFilter(f.id)}
             className={`px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
               activeLayerFilter === f.id
-                ? 'bg-gradient-to-r from-[#C7B59F] to-[#A855F7] text-black font-bold shadow-md'
+                ? 'bg-[#D48A29] text-[#0B0A09] font-bold'
                 : 'text-slate-300 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -388,7 +388,7 @@ export default function SubsurfaceStrata3D({
             </div>
             <div className="flex justify-between text-slate-300">
               <span>Mn Grade:</span>
-              <span className="font-mono font-bold text-purple-400">{selectedCore.mnGrade}</span>
+              <span className="font-mono font-bold text-[#E6A852]">{selectedCore.mnGrade}</span>
             </div>
             <div className="flex justify-between text-slate-300">
               <span>Fe Contaminant:</span>

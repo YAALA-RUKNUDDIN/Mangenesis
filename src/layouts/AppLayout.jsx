@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { useScenario } from '../context/ScenarioContext';
 import Button from '../components/ui/Button';
+import BrandMark from '../components/ui/BrandMark';
 import CommandPalette from '../components/ui/CommandPalette';
 import SatelliteTelemetryModal from '../components/ui/SatelliteTelemetryModal';
 import EdgeGatewayModal from '../components/ui/EdgeGatewayModal';
@@ -59,6 +60,14 @@ export default function AppLayout({ children }) {
     setMineDropdownOpen(false);
   };
 
+  const handleRoleChange = (roleId) => {
+    if (typeof switchRole === 'function') {
+      switchRole(roleId);
+    } else if (typeof setActiveRole === 'function') {
+      setActiveRole(roleId);
+    }
+  };
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
@@ -70,7 +79,7 @@ export default function AppLayout({ children }) {
   // Global Ctrl+K / Cmd+K listener
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setCommandPaletteOpen((prev) => !prev);
       }
@@ -129,11 +138,18 @@ export default function AppLayout({ children }) {
     if (path === '/app/reports') return 'Executive Reports & Compliance';
     if (path === '/app/data-health') return 'Data Pipeline Health & Lineage';
     if (path === '/app/settings') return 'Platform & Workspace Settings';
-    return 'Mangenesis Intelligence';
+    return 'MANGENESIS Intelligence';
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#07090E] text-slate-100 font-sans selection:bg-amber-500/20 selection:text-amber-200">
+    <div className="flex h-screen overflow-hidden bg-[#0B0A09] text-[#F2EDE4] font-sans selection:bg-[#D48A29]/25 selection:text-[#F2EDE4]">
+      <a
+        href="#app-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-3 focus:py-1.5 focus:rounded focus:bg-[#D48A29] focus:text-[#0B0A09] focus:font-mono focus:text-xs focus:font-bold"
+      >
+        Skip to console workspace
+      </a>
+
       {/* Command Palette Modal */}
       <CommandPalette
         isOpen={commandPaletteOpen}
@@ -142,59 +158,58 @@ export default function AppLayout({ children }) {
 
       {/* ===================== SIDEBAR (DESKTOP) ===================== */}
       <aside
-        className={`hidden lg:flex flex-col bg-[#0A0D14] border-r border-[#1C2536] shrink-0 select-none transition-[width] duration-200 ease-in-out ${
+        aria-label="Workspace Sidebar"
+        className={`hidden lg:flex flex-col bg-[#12110F] border-r border-[#26231F] shrink-0 select-none transition-[width] duration-200 ease-in-out ${
           isCollapsed ? 'w-16' : 'w-64'
         }`}
       >
-        {/* Workspace Brand Header */}
-        <div className="p-3.5 border-b border-[#1C2536] bg-[#07090E]/60 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-7 h-7 rounded-[6px] bg-[#141924] border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold font-mono text-sm shrink-0 shadow-sm">
-              M
-            </div>
+        {/* Brand Header */}
+        <div className="p-3.5 border-b border-[#26231F] bg-[#0B0A09] flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-2.5 overflow-hidden" aria-label="MANGENESIS Home">
+            <BrandMark size={28} />
             {!isCollapsed && (
-              <div className="min-w-0">
-                <span className="font-bold text-sm tracking-tight text-white font-mono block truncate">
+              <div className="min-w-0 leading-none">
+                <span className="font-display font-extrabold text-sm tracking-[0.06em] text-[#F2EDE4] block truncate">
                   MANGENESIS
                 </span>
-                <span className="block text-[9px] font-mono text-amber-400/90 tracking-wider truncate">
+                <span className="block text-[9px] font-mono text-[#E6A852] tracking-wider truncate mt-0.5">
                   SIH26009 • MOIL
                 </span>
               </div>
             )}
           </Link>
 
-          {/* Sidebar Collapse Toggle Button */}
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="p-1 rounded-[6px] text-slate-400 hover:text-white hover:bg-[#121824] transition-colors"
+            className="p-1 rounded-[5px] text-[#A8A095] hover:text-[#F2EDE4] hover:bg-[#181613] transition-colors"
             title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             {isCollapsed ? <PanelLeft className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
           </button>
         </div>
 
-        {/* Workspace selector (only in expanded mode) */}
+        {/* Cluster indicator */}
         {!isCollapsed && (
-          <div className="p-3 border-b border-[#1C2536]">
-            <div className="bg-[#121824] border border-[#243046] rounded-[8px] p-2 flex items-center justify-between text-xs">
+          <div className="p-3 border-b border-[#26231F]">
+            <div className="bg-[#181613] border border-[#332E28] rounded-[6px] p-2 flex items-center justify-between text-xs">
               <div className="flex items-center gap-2 truncate">
-                <Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                <span className="truncate text-slate-200 font-medium">MOIL Central Cluster</span>
+                <Building2 className="w-3.5 h-3.5 text-[#A8A095] shrink-0" aria-hidden="true" />
+                <span className="truncate text-[#E2DCD2] font-medium">MOIL Central Cluster</span>
               </div>
-              <span className="text-[10px] font-mono text-slate-500 bg-[#0A0D14] px-1.5 py-0.5 rounded border border-[#1C2536]">
-                6 Mines
+              <span className="text-[10px] font-mono text-[#E6A852] bg-[#0B0A09] px-1.5 py-0.5 rounded-[4px] border border-[#26231F] num-tabular">
+                {minesList.length} Mines
               </span>
             </div>
           </div>
         )}
 
         {/* Navigation Items */}
-        <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-4">
+        <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-4" aria-label="Application Modules">
           {navGroups.map((group) => (
             <div key={group.group}>
               {!isCollapsed && (
-                <div className="px-2 mb-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500">
+                <div className="px-2 mb-1 text-[10px] font-mono font-semibold uppercase tracking-widest text-[#7D756A]">
                   {group.group}
                 </div>
               )}
@@ -210,19 +225,18 @@ export default function AppLayout({ children }) {
                       className={({ isActive }) =>
                         `group relative flex items-center ${
                           isCollapsed ? 'justify-center p-2.5' : 'gap-2.5 px-2.5 py-2'
-                        } text-xs rounded-[8px] transition-colors font-medium ${
+                        } text-xs rounded-[6px] transition-colors font-medium ${
                           isActive
-                            ? 'bg-[#151D2C] text-amber-400 border border-amber-500/30 shadow-sm'
-                            : 'text-slate-400 hover:text-slate-200 hover:bg-[#121824] border border-transparent'
+                            ? 'bg-[#1D1A16] text-[#E6A852] border border-[#D48A29]/40'
+                            : 'text-[#A8A095] hover:text-[#F2EDE4] hover:bg-[#181613] border border-transparent'
                         }`
                       }
                     >
-                      <Icon className="w-4 h-4 shrink-0" />
+                      <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                       {!isCollapsed && <span className="truncate">{item.label}</span>}
 
-                      {/* Tooltip in collapsed mode */}
                       {isCollapsed && (
-                        <div className="absolute left-full ml-2 px-2 py-1 bg-[#0D111A] border border-[#243046] text-white text-[11px] font-mono rounded-[6px] shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50">
+                        <div className="absolute left-full ml-2 px-2 py-1 bg-[#141210] border border-[#332E28] text-[#F2EDE4] text-[11px] font-mono rounded-[5px] shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50">
                           {item.label}
                         </div>
                       )}
@@ -233,23 +247,23 @@ export default function AppLayout({ children }) {
             </div>
           ))}
 
-          {/* External Methodology Doc Link */}
-          <div className="pt-2 border-t border-[#1C2536]">
+          {/* Methodology Link */}
+          <div className="pt-2 border-t border-[#26231F]">
             <Link
               to="/methodology"
               title={isCollapsed ? 'Methodology Docs' : undefined}
               className={`group relative flex items-center ${
                 isCollapsed ? 'justify-center p-2.5' : 'justify-between px-2.5 py-2'
-              } text-xs text-slate-400 hover:text-white hover:bg-[#121824] rounded-[8px] transition-colors`}
+              } text-xs text-[#A8A095] hover:text-[#F2EDE4] hover:bg-[#181613] rounded-[6px] transition-colors`}
             >
               <div className="flex items-center gap-2.5">
-                <HelpCircle className="w-4 h-4 text-slate-400 shrink-0" />
+                <HelpCircle className="w-4 h-4 text-[#A8A095] shrink-0" aria-hidden="true" />
                 {!isCollapsed && <span>Methodology</span>}
               </div>
-              {!isCollapsed && <ExternalLink className="w-3 h-3 text-slate-600" />}
+              {!isCollapsed && <ExternalLink className="w-3 h-3 text-[#645D53]" aria-hidden="true" />}
 
               {isCollapsed && (
-                <div className="absolute left-full ml-2 px-2 py-1 bg-[#0D111A] border border-[#243046] text-white text-[11px] font-mono rounded-[6px] shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50">
+                <div className="absolute left-full ml-2 px-2 py-1 bg-[#141210] border border-[#332E28] text-[#F2EDE4] text-[11px] font-mono rounded-[5px] shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50">
                   Methodology Docs
                 </div>
               )}
@@ -258,29 +272,28 @@ export default function AppLayout({ children }) {
         </nav>
 
         {/* Bottom Sidebar Status & Profile */}
-        <div className="p-2.5 border-t border-[#1C2536] bg-[#07090E]/80 space-y-2">
+        <div className="p-2.5 border-t border-[#26231F] bg-[#0B0A09] space-y-2">
           {!isCollapsed && (
-            <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 bg-[#121824] px-2.5 py-1.5 rounded-[6px] border border-[#1C2536]">
+            <div className="flex items-center justify-between text-[10px] font-mono text-[#A8A095] bg-[#141210] px-2.5 py-1.5 rounded-[5px] border border-[#26231F]">
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4B9B74]" aria-hidden="true" />
                 <span>Telemetry: LIVE</span>
               </div>
-              <span className="text-slate-500">Nagpur: 31°C</span>
+              <span className="text-[#7D756A]">Nagpur: 31°C</span>
             </div>
           )}
 
-          {/* User Profile / Role Switcher */}
           <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'justify-between'}`}>
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-7 h-7 rounded-full bg-[#172030] border border-[#243046] flex items-center justify-center text-slate-300 shrink-0">
-                <User className="w-3.5 h-3.5" />
+              <div className="w-7 h-7 rounded-full bg-[#1C1915] border border-[#332E28] flex items-center justify-center text-[#CBC4B8] shrink-0">
+                <User className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
               {!isCollapsed && (
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold text-white leading-tight truncate">
+                  <div className="text-xs font-semibold text-[#F2EDE4] leading-tight truncate">
                     Y. Ruknuddin
                   </div>
-                  <div className="text-[10px] text-amber-400 font-mono capitalize truncate">
+                  <div className="text-[10px] text-[#E6A852] font-mono capitalize truncate">
                     {activeRole} Perspective
                   </div>
                 </div>
@@ -290,14 +303,15 @@ export default function AppLayout({ children }) {
             {!isCollapsed && (
               <select
                 value={activeRole}
-                onChange={(e) => setActiveRole(e.target.value)}
-                className="text-[10px] bg-[#121824] border border-[#243046] text-slate-300 rounded px-1.5 py-1 cursor-pointer font-mono"
+                onChange={(e) => handleRoleChange(e.target.value)}
+                aria-label="Switch user perspective"
+                className="text-[10px] bg-[#151310] border border-[#332E28] text-[#E2DCD2] rounded-[5px] px-1.5 py-1 cursor-pointer font-mono"
                 title="Switch user perspective"
               >
-                <option value="manager" className="bg-[#0D111A] text-slate-100 py-1">Manager</option>
-                <option value="operations" className="bg-[#0D111A] text-slate-100 py-1">Operations</option>
-                <option value="safety" className="bg-[#0D111A] text-slate-100 py-1">Safety</option>
-                <option value="maintenance" className="bg-[#0D111A] text-slate-100 py-1">Maintenance</option>
+                <option value="manager" className="bg-[#12110F] text-[#F2EDE4] py-1">Manager</option>
+                <option value="operations" className="bg-[#12110F] text-[#F2EDE4] py-1">Operations</option>
+                <option value="safety" className="bg-[#12110F] text-[#F2EDE4] py-1">Safety</option>
+                <option value="maintenance" className="bg-[#12110F] text-[#F2EDE4] py-1">Maintenance</option>
               </select>
             )}
           </div>
@@ -306,73 +320,69 @@ export default function AppLayout({ children }) {
 
       {/* ===================== MAIN CONTENT WRAPPER ===================== */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        {/* ===================== TOP APPLICATION BAR ===================== */}
-        <header className="h-14 bg-[#0A0D14] border-b border-[#1C2536] px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0 z-20">
-          {/* Left: Mobile Menu Toggle + Breadcrumbs */}
+        {/* TOP APPLICATION BAR */}
+        <header className="h-14 bg-[#12110F] border-b border-[#26231F] px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0 z-20">
+          {/* Left: Mobile Menu + Breadcrumbs */}
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-1.5 rounded-[6px] text-slate-400 hover:text-white hover:bg-[#121824]"
+              className="lg:hidden p-1.5 rounded-[6px] text-[#A8A095] hover:text-[#F2EDE4] hover:bg-[#181613]"
+              aria-label="Open navigation drawer"
             >
               <Menu className="w-5 h-5" />
             </button>
 
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[10px] font-mono text-slate-500 uppercase">
-                <Link to="/app" className="hover:text-slate-300">MANGENESIS</Link>
+              <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#7D756A] uppercase">
+                <Link to="/app" className="hover:text-[#CBC4B8]">MANGENESIS</Link>
                 <span>/</span>
-                <span className="text-slate-400 truncate">{activeMineData.name || 'Gumgaon Mine'}</span>
+                <span className="text-[#A8A095] truncate">{activeMineData.name || 'Gumgaon Mine'}</span>
               </div>
-              <h1 className="text-xs sm:text-sm font-semibold text-white truncate tracking-tight">
+              <h1 className="font-display text-xs sm:text-sm font-bold text-[#F2EDE4] truncate tracking-tight">
                 {getPageTitle()}
               </h1>
             </div>
           </div>
 
-          {/* Center / Right: Operational Controls */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Quick Search Trigger (Ctrl+K) */}
+          {/* Right: Operational Controls */}
+          <div className="flex items-center gap-2 sm:gap-2.5">
             <button
               onClick={() => setCommandPaletteOpen(true)}
-              className="flex items-center gap-2 px-2.5 py-1.5 bg-[#121824] border border-[#243046] hover:border-[#334462] hover:bg-[#161D2B] rounded-[8px] text-xs font-mono text-slate-400 transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-2.5 py-1.5 bg-[#151310] border border-[#332E28] hover:border-[#474038] hover:bg-[#1D1A16] rounded-[6px] text-xs font-mono text-[#A8A095] transition-colors cursor-pointer"
               title="Search workspaces, mines, and commands (Ctrl+K)"
+              aria-label="Open command palette"
             >
-              <Search className="w-3.5 h-3.5 text-slate-500" />
-              <span className="hidden md:inline text-slate-300">Quick search...</span>
-              <kbd className="text-[10px] bg-[#0A0D14] text-slate-400 px-1.5 py-0.5 rounded border border-[#1C2536]">
+              <Search className="w-3.5 h-3.5 text-[#7D756A]" aria-hidden="true" />
+              <span className="hidden md:inline text-[#CBC4B8]">Search...</span>
+              <kbd className="text-[10px] bg-[#0B0A09] text-[#A8A095] px-1.5 py-0.5 rounded-[4px] border border-[#26231F]">
                 ⌘K
               </kbd>
             </button>
 
-            {/* Demo Environment Tag */}
-            <div className="hidden xl:flex items-center gap-1.5 px-2 py-1 rounded-[6px] bg-amber-500/10 border border-amber-500/25 text-[10px] font-mono text-amber-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-              <span>SIH26009 DEMO</span>
-            </div>
-
-            {/* 3-Minute SIH Demo Trigger */}
             <Button
               variant="primary"
               size="sm"
               icon={Play}
               onClick={startSimulation}
-              className="hidden sm:inline-flex text-[11px]"
+              className="hidden sm:inline-flex text-[11px] whitespace-nowrap shrink-0"
               title="Launch guided 3-minute SIH evaluation scenario"
             >
-              {simulationActive ? 'Demo Running' : '3-Min SIH Tour'}
+              {simulationActive ? 'Demo Running' : 'SIH Tour'}
             </Button>
 
             {/* Mine Selector Dropdown */}
             <div className="relative">
               <button
                 onClick={() => setMineDropdownOpen(!mineDropdownOpen)}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 bg-[#121824] border border-[#243046] hover:border-[#334462] rounded-[8px] text-xs font-mono text-slate-200 transition-colors cursor-pointer"
+                aria-expanded={mineDropdownOpen}
+                aria-haspopup="listbox"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 bg-[#151310] border border-[#332E28] hover:border-[#D48A29]/60 rounded-[6px] text-xs font-mono text-[#E2DCD2] transition-colors cursor-pointer"
               >
-                <span className="text-slate-400 text-[10px]">MINE:</span>
-                <span className="font-semibold text-white truncate max-w-[120px] sm:max-w-none">
+                <span className="text-[#7D756A] text-[10px]">MINE:</span>
+                <span className="font-semibold text-[#F2EDE4] truncate max-w-[120px] sm:max-w-none">
                   {activeMineData.name || 'Gumgaon'}
                 </span>
-                <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+                <ChevronDown className="w-3.5 h-3.5 text-[#A8A095]" aria-hidden="true" />
               </button>
 
               {mineDropdownOpen && (
@@ -381,27 +391,35 @@ export default function AppLayout({ children }) {
                     className="fixed inset-0 z-40"
                     onClick={() => setMineDropdownOpen(false)}
                   />
-                  <div className="absolute right-0 mt-1.5 w-64 bg-[#0D111A] border border-[#243046] rounded-[8px] shadow-2xl py-1 z-50">
-                    <div className="px-3 py-1.5 text-[10px] font-mono text-slate-400 uppercase tracking-wider border-b border-[#1C2536] flex items-center justify-between">
+                  <div
+                    role="listbox"
+                    aria-label="Select MOIL Mine"
+                    className="absolute right-0 mt-1.5 w-64 bg-[#12110F] border border-[#332E28] rounded-[8px] shadow-2xl py-1 z-50"
+                  >
+                    <div className="px-3 py-1.5 text-[10px] font-mono text-[#A8A095] uppercase tracking-wider border-b border-[#26231F] flex items-center justify-between">
                       <span>Select MOIL Mine</span>
-                      <span className="text-amber-400 text-[9px] font-bold">{minesList.length} MINES</span>
+                      <span className="text-[#E6A852] text-[9px] font-bold">{minesList.length} MINES</span>
                     </div>
                     {minesList.map((m) => (
                       <button
                         key={m.id}
+                        role="option"
+                        aria-selected={m.id === activeMine}
                         onClick={() => handleMineSelect(m.id)}
                         className={`w-full text-left px-3 py-2 text-xs font-mono flex items-center justify-between transition-colors cursor-pointer ${
                           m.id === activeMine
-                            ? 'bg-[#172030] text-amber-400 font-semibold'
-                            : 'text-slate-300 hover:bg-[#121824] hover:text-white'
+                            ? 'bg-[#1D1A16] text-[#E6A852] font-semibold'
+                            : 'text-[#CBC4B8] hover:bg-[#181613] hover:text-[#F2EDE4]'
                         }`}
                       >
                         <div className="flex flex-col">
                           <span className="font-medium">{m.name}</span>
-                          <span className="text-[10px] text-slate-500">{m.district ? `${m.district}, ` : ''}{m.state}</span>
+                          <span className="text-[10px] text-[#7D756A]">
+                            {m.district ? `${m.district}, ` : ''}{m.state}
+                          </span>
                         </div>
                         {m.id === activeMine && (
-                          <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0 ml-2" />
+                          <span className="w-2 h-2 rounded-full bg-[#D48A29] shrink-0 ml-2" />
                         )}
                       </button>
                     ))}
@@ -410,101 +428,102 @@ export default function AppLayout({ children }) {
               )}
             </div>
 
-            {/* Annual Value Saved Quick Badge */}
+            {/* Annual Value Saved Badge */}
             <Link
               to="/app/roi-dashboard"
-              className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-mono text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-500/50 transition-colors cursor-pointer group"
-              title="Click to view Annual Savings & Economic ROI Breakdown (₹18.42 Cr Single Mine / ₹126.2 Cr Enterprise)"
+              className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] bg-[#4B9B74]/12 border border-[#4B9B74]/35 text-[10px] font-mono text-[#78BA99] hover:bg-[#4B9B74]/20 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              title="View Annual Savings & Economic ROI Breakdown (₹18.42 Cr Single Mine / ₹126.2 Cr Enterprise)"
             >
-              <CircleDollarSign className="w-3.5 h-3.5 text-emerald-400 group-hover:scale-110 transition-transform" />
-              <span>SAVED: <strong className="text-white font-bold">₹18.4 Cr/yr</strong></span>
+              <CircleDollarSign className="w-3.5 h-3.5 text-[#54A37C] shrink-0" aria-hidden="true" />
+              <span>SAVED: <strong className="text-[#F2EDE4] font-bold num-tabular">₹18.4 Cr/yr</strong></span>
             </Link>
 
-            {/* Orbital Space Telemetry Modal Trigger */}
+            {/* Orbital Space Telemetry Trigger */}
             <button
               onClick={() => setSatelliteModalOpen(true)}
-              className="hidden md:flex items-center gap-1.5 px-2 py-1 rounded-[6px] bg-sky-500/10 border border-sky-500/30 text-[10px] font-mono text-sky-300 hover:bg-sky-500/20 transition-colors cursor-pointer"
+              className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] bg-[#5B8BA3]/12 border border-[#5B8BA3]/35 text-[10px] font-mono text-[#89B8CE] hover:bg-[#5B8BA3]/20 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               title="Inspect live satellite telemetry (Sentinel-2, Landsat-9, GPM, SMAP)"
             >
-              <Satellite className="w-3.5 h-3.5 text-sky-400 animate-pulse" />
-              <span>ORBITAL: LIVE</span>
+              <Satellite className="w-3.5 h-3.5 text-[#6A9DB5] shrink-0" aria-hidden="true" />
+              <span>ORBITAL</span>
             </button>
 
-            {/* In-Pit Edge Gateway Offline Sync Trigger */}
+            {/* In-Pit Edge Gateway Trigger */}
             <button
               onClick={() => setEdgeModalOpen(true)}
-              className={`hidden lg:flex items-center gap-1.5 px-2 py-1 rounded-[6px] border text-[10px] font-mono transition-colors cursor-pointer ${
+              className={`hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] border text-[10px] font-mono transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 isOfflineSimulated
-                  ? 'bg-amber-500/10 border-amber-500/30 text-amber-300 hover:bg-amber-500/20'
-                  : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20'
+                  ? 'bg-[#D48A29]/12 border-[#D48A29]/35 text-[#E6A852] hover:bg-[#D48A29]/20'
+                  : 'bg-[#4B9B74]/12 border-[#4B9B74]/35 text-[#78BA99] hover:bg-[#4B9B74]/20'
               }`}
               title="In-Pit Edge Gateway & Autonomous Offline Sync"
             >
               {isOfflineSimulated ? (
                 <>
-                  <WifiOff className="w-3 h-3 text-amber-400 animate-pulse" />
-                  <span>IN-PIT: OFFLINE</span>
+                  <WifiOff className="w-3 h-3 text-[#E6A852] shrink-0" aria-hidden="true" />
+                  <span>EDGE: OFF</span>
                 </>
               ) : (
                 <>
-                  <Zap className="w-3 h-3 text-emerald-400" />
-                  <span>IN-PIT: ONLINE</span>
+                  <Zap className="w-3 h-3 text-[#54A37C] shrink-0" aria-hidden="true" />
+                  <span>EDGE: ON</span>
                 </>
               )}
             </button>
 
-            {/* Data Freshness Indicator */}
-            <div className="hidden xl:flex items-center gap-1.5 text-[11px] font-mono text-slate-400 bg-[#0D111A] px-2 py-1 rounded-[6px] border border-[#1C2536]">
-              <Clock className="w-3 h-3 text-sky-400" />
+            <div className="hidden 2xl:flex items-center gap-1.5 text-[11px] font-mono text-[#A8A095] bg-[#141210] px-2 py-1.5 rounded-[6px] border border-[#26231F] whitespace-nowrap shrink-0">
+              <Clock className="w-3 h-3 text-[#6A9DB5] shrink-0" aria-hidden="true" />
               <span>SYNCED</span>
             </div>
           </div>
         </header>
 
-        {/* ===================== VIEWPORT BODY ===================== */}
-        <main className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 bg-[#07090E]">
+        {/* VIEWPORT BODY */}
+        <main id="app-main" className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 bg-[#0B0A09]">
           {children}
         </main>
       </div>
 
       {/* ===================== MOBILE SLIDE-OUT DRAWER ===================== */}
       {sidebarOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
           <div
             onClick={() => setSidebarOpen(false)}
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80"
           />
-          <div className="relative w-72 bg-[#0A0D14] border-r border-[#1C2536] flex flex-col h-full z-10 p-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#1C2536]">
+          <div className="relative w-72 bg-[#12110F] border-r border-[#26231F] flex flex-col h-full z-10 p-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#26231F]">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-[6px] bg-[#141924] border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold text-xs font-mono">
-                  M
-                </div>
-                <span className="font-bold text-white font-mono text-sm">MANGENESIS</span>
+                <BrandMark size={24} />
+                <span className="font-display font-extrabold text-[#F2EDE4] tracking-[0.06em] text-sm">
+                  MANGENESIS
+                </span>
               </div>
               <button
                 onClick={() => setSidebarOpen(false)}
-                className="p-1 rounded text-slate-400 hover:text-white"
+                className="p-1 rounded text-[#A8A095] hover:text-[#F2EDE4]"
+                aria-label="Close navigation drawer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Mobile Mine Selector */}
-            <div className="py-3 border-b border-[#1C2536]">
-              <label className="text-[10px] font-mono text-slate-500 uppercase tracking-wider block mb-1.5">
+            <div className="py-3 border-b border-[#26231F]">
+              <label htmlFor="mobile-mine-select" className="text-[10px] font-mono text-[#7D756A] uppercase tracking-wider block mb-1.5">
                 Active MOIL Mine
               </label>
               <select
+                id="mobile-mine-select"
                 value={activeMine}
                 onChange={(e) => {
                   handleMineSelect(e.target.value);
                   setSidebarOpen(false);
                 }}
-                className="w-full bg-[#121824] border border-[#243046] text-white text-xs font-mono rounded-[6px] px-2.5 py-1.5 focus:outline-none focus:border-amber-500"
+                className="w-full bg-[#151310] border border-[#332E28] text-[#F2EDE4] text-xs font-mono rounded-[6px] px-2.5 py-1.5 focus:outline-none focus:border-[#D48A29]"
               >
                 {minesList.map((m) => (
-                  <option key={m.id} value={m.id} className="bg-[#0D111A] text-slate-100 py-1.5">
+                  <option key={m.id} value={m.id} className="bg-[#12110F] text-[#F2EDE4] py-1.5">
                     {m.name} ({m.state})
                   </option>
                 ))}
@@ -514,7 +533,7 @@ export default function AppLayout({ children }) {
             <nav className="flex-1 overflow-y-auto py-4 space-y-4">
               {navGroups.map((group) => (
                 <div key={group.group}>
-                  <div className="text-[10px] font-mono text-slate-500 uppercase mb-1">
+                  <div className="text-[10px] font-mono text-[#7D756A] uppercase mb-1">
                     {group.group}
                   </div>
                   <div className="space-y-0.5">
@@ -527,12 +546,12 @@ export default function AppLayout({ children }) {
                         className={({ isActive }) =>
                           `flex items-center gap-2.5 px-3 py-2 text-xs rounded-[6px] font-medium ${
                             isActive
-                              ? 'bg-[#151D2C] text-amber-400 border border-amber-500/30'
-                              : 'text-slate-400 hover:text-white'
+                              ? 'bg-[#1D1A16] text-[#E6A852] border border-[#D48A29]/40'
+                              : 'text-[#A8A095] hover:text-[#F2EDE4]'
                           }`
                         }
                       >
-                        <item.icon className="w-4 h-4" />
+                        <item.icon className="w-4 h-4" aria-hidden="true" />
                         <span>{item.label}</span>
                       </NavLink>
                     ))}
@@ -541,7 +560,7 @@ export default function AppLayout({ children }) {
               ))}
             </nav>
 
-            <div className="pt-3 border-t border-[#1C2536]">
+            <div className="pt-3 border-t border-[#26231F]">
               <Link to="/" onClick={() => setSidebarOpen(false)}>
                 <Button variant="secondary" size="sm" className="w-full">
                   Return to Public Website
@@ -552,14 +571,12 @@ export default function AppLayout({ children }) {
         </div>
       )}
 
-      {/* Satellite Telemetry Inspector Modal */}
+      {/* Modals */}
       <SatelliteTelemetryModal
         isOpen={satelliteModalOpen}
         onClose={() => setSatelliteModalOpen(false)}
         activeMineData={activeMineData}
       />
-
-      {/* Edge Gateway & In-Pit Offline Sync Modal */}
       <EdgeGatewayModal
         isOpen={edgeModalOpen}
         onClose={() => setEdgeModalOpen(false)}
@@ -567,7 +584,7 @@ export default function AppLayout({ children }) {
         setIsOfflineSimulated={setIsOfflineSimulated}
       />
 
-      {/* Floating Mangenesis Reasoning AI Copilot */}
+      {/* Mangenesis Reasoning Copilot */}
       <MangenesisCopilot />
     </div>
   );

@@ -15,7 +15,6 @@ import {
   Database,
   ShieldCheck,
   Zap,
-  Sparkles,
   Menu,
   Activity,
   UserCheck,

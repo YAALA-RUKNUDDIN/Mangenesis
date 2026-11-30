@@ -1,70 +1,67 @@
 /**
- * MANGENESIS Design Tokens
- * Strict enterprise mining intelligence color palette, typography, spacing, and elevation.
+ * MANGENESIS Design Tokens (v2.5 Mineral Editorial Architecture)
+ * Palette anchored in Central Indian Manganese Geology:
+ * - Pyrolusite Obsidian (#0B0A09) & Basalt Carbon (#12110F)
+ * - Braunite Ochre (#D48A29, oklch(0.70 0.14 70)) primary mineral accent
+ * - Survey Steel (#5B8BA3, oklch(0.62 0.07 228)) orbital telemetry accent
+ * - Verdigris Patina (#4B9B74) & Oxide Vermilion (#D05340) functional states
  */
 
 export const TOKENS = {
   colors: {
-    // Foundation: Deep charcoal / near-black
     bg: {
-      base: '#07090E',
-      surface: '#0D111A',
-      card: '#121824',
-      cardElevated: '#172030',
-      overlay: 'rgba(7, 9, 14, 0.85)',
-      input: '#0F1522',
+      base: '#0B0A09',
+      surface: '#12110F',
+      card: '#181613',
+      cardElevated: '#201D19',
+      overlay: 'rgba(11, 10, 9, 0.88)',
+      input: '#151310',
     },
-    // Engineering borders
     border: {
-      subtle: '#1C2536',
-      default: '#243046',
-      strong: '#334462',
-      focus: '#0EA5E9',
+      subtle: '#26231F',
+      default: '#332E28',
+      strong: '#474038',
+      focus: '#D48A29',
     },
-    // Text / Foreground
     text: {
-      primary: '#F8FAFC',
-      secondary: '#94A3B8',
-      muted: '#64748B',
-      inverse: '#07090E',
+      primary: '#F2EDE4',
+      secondary: '#A8A095',
+      muted: '#787166',
+      inverse: '#0B0A09',
     },
-    // Primary mineral accent: Amber / Gold (Manganese & economic ore)
     mineral: {
-      DEFAULT: '#F59E0B',
-      hover: '#D97706',
-      subtle: 'rgba(245, 158, 11, 0.12)',
-      border: 'rgba(245, 158, 11, 0.3)',
-      text: '#FBBF24',
+      DEFAULT: '#D48A29',
+      hover: '#E09A3D',
+      subtle: 'rgba(212, 138, 41, 0.12)',
+      border: 'rgba(212, 138, 41, 0.32)',
+      text: '#E6A852',
     },
-    // Intelligence accent: Controlled blue / cyan (Satellite & AI signals)
     intelligence: {
-      DEFAULT: '#0EA5E9',
-      hover: '#0284C7',
-      subtle: 'rgba(14, 165, 233, 0.12)',
-      border: 'rgba(14, 165, 233, 0.3)',
-      text: '#38BDF8',
+      DEFAULT: '#5B8BA3',
+      hover: '#73A4BC',
+      subtle: 'rgba(91, 139, 163, 0.12)',
+      border: 'rgba(91, 139, 163, 0.32)',
+      text: '#89B8CE',
     },
-    // Status colors: Only for functional state (healthy, warning, critical)
     status: {
-      healthy: '#10B981',
-      healthyBg: 'rgba(16, 185, 129, 0.12)',
-      healthyBorder: 'rgba(16, 185, 129, 0.25)',
-      warning: '#F59E0B',
-      warningBg: 'rgba(245, 158, 11, 0.12)',
-      warningBorder: 'rgba(245, 158, 11, 0.25)',
-      critical: '#EF4444',
-      criticalBg: 'rgba(239, 68, 68, 0.12)',
-      criticalBorder: 'rgba(239, 68, 68, 0.25)',
-      neutral: '#64748B',
-      neutralBg: 'rgba(100, 116, 139, 0.12)',
-      neutralBorder: 'rgba(100, 116, 139, 0.25)',
+      healthy: '#4B9B74',
+      healthyBg: 'rgba(75, 155, 116, 0.12)',
+      healthyBorder: 'rgba(75, 155, 116, 0.28)',
+      warning: '#D48A29',
+      warningBg: 'rgba(212, 138, 41, 0.12)',
+      warningBorder: 'rgba(212, 138, 41, 0.28)',
+      critical: '#D05340',
+      criticalBg: 'rgba(208, 83, 64, 0.12)',
+      criticalBorder: 'rgba(208, 83, 64, 0.28)',
+      neutral: '#787166',
+      neutralBg: 'rgba(120, 113, 102, 0.12)',
+      neutralBorder: 'rgba(120, 113, 102, 0.28)',
     },
-    // UNFC 1997/2009 Classification Colors
     unfc: {
-      measured: '#10B981',   // UNFC 111 (High confidence)
-      indicated: '#F59E0B',  // UNFC 122 (Moderate confidence)
-      inferred: '#64748B',   // UNFC 333 (Low confidence)
-      exploration: '#8B5CF6',// Exploration target
+      measured: '#4B9B74',    // UNFC 111 (Proved / High confidence)
+      indicated: '#D48A29',   // UNFC 122 (Probable / Moderate confidence)
+      inferred: '#787166',    // UNFC 333 (Inferred)
+      exploration: '#C7A97C', // Reconnaissance / Raw Sand (no violet)
     },
   },
   spacing: {
@@ -82,9 +79,9 @@ export const TOKENS = {
     24: '96px',
   },
   radius: {
-    control: '8px',
-    card: '12px',
-    surface: '16px',
+    control: '6px',
+    card: '10px',
+    surface: '12px',
     full: '9999px',
   },
 };

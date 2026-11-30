@@ -2,12 +2,8 @@ import { ShieldCheck, Satellite, Cpu, Calculator, Activity } from 'lucide-react'
 
 /**
  * Universal Scientific Data Provenance Badge
- * Classifies every metric on Mangenesis into one of 5 verified tiers:
- * - government: Verified Government Data (IBM, MOIL, GSI NGDR) -> Green
- * - satellite: Satellite Derived (Sentinel-2, Landsat-9, NASA GPM, SMAP) -> Blue
- * - prediction / ai: AI Model Prediction (LightGBM, 3D Kriging, TreeSHAP) -> Purple
- * - simulation: Scenario Simulation (Economic Model, MILP Dispatch) -> Orange
- * - observed / telemetry: In-Pit Field Telemetry (CAN-bus, IoT sensors, core logs) -> Cyan
+ * Classifies every metric on Mangenesis into one of 5 verified tiers
+ * using the mineral pigment palette (zero purple / zero neon cyan).
  */
 export default function ProvenanceBadge({
   tier,
@@ -25,31 +21,31 @@ export default function ProvenanceBadge({
     government: {
       label: 'Govt Verified',
       defaultSource: 'IBM / MOIL / GSI',
-      badgeClass: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400',
+      badgeClass: 'bg-[#4B9B74]/12 border-[#4B9B74]/35 text-[#78BA99]',
       icon: ShieldCheck,
     },
     satellite: {
       label: 'Satellite Data',
       defaultSource: 'Sentinel-2 / GPM',
-      badgeClass: 'bg-sky-500/10 border-sky-500/30 text-sky-400',
+      badgeClass: 'bg-[#5B8BA3]/12 border-[#5B8BA3]/35 text-[#89B8CE]',
       icon: Satellite,
     },
     prediction: {
-      label: 'AI Prediction',
-      defaultSource: model ? `Model: ${model}` : 'LightGBM / 3D Kriging',
-      badgeClass: 'bg-purple-500/10 border-purple-500/30 text-purple-300',
+      label: 'AI Model',
+      defaultSource: model ? `Model: ${model}` : 'Prithvi-EO-2.0 / Kriging',
+      badgeClass: 'bg-[#C7A97C]/12 border-[#C7A97C]/35 text-[#E5DCCD]',
       icon: Cpu,
     },
     simulation: {
       label: 'Scenario Sim',
-      defaultSource: 'Economic / What-If',
-      badgeClass: 'bg-amber-500/10 border-amber-500/30 text-amber-300',
+      defaultSource: 'Economic / MILP',
+      badgeClass: 'bg-[#D48A29]/12 border-[#D48A29]/35 text-[#E6A852]',
       icon: Calculator,
     },
     observed: {
       label: 'Field Telemetry',
       defaultSource: 'CAN-bus / IoT Sensor',
-      badgeClass: 'bg-cyan-500/10 border-cyan-500/30 text-cyan-300',
+      badgeClass: 'bg-[#A8A095]/12 border-[#A8A095]/30 text-[#CBC4B8]',
       icon: Activity,
     },
   };
@@ -82,12 +78,12 @@ export default function ProvenanceBadge({
         <span>{cfg.label}</span>
       </span>
       {shouldShowSource && displaySource && (
-        <span className="text-[10px] text-slate-400 font-mono truncate min-w-0 flex-1 opacity-80">
+        <span className="text-[10px] text-[#A8A095] font-mono truncate min-w-0 flex-1">
           • {displaySource}
         </span>
       )}
       {uncertainty && (
-        <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-black/40 text-amber-300 shrink-0 border border-amber-500/20">
+        <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-[#0B0A09] text-[#E6A852] shrink-0 border border-[#D48A29]/30">
           {uncertainty}
         </span>
       )}

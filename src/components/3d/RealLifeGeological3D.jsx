@@ -3,7 +3,6 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
   Layers,
-  Sparkles,
   Compass,
   RefreshCw,
   Eye,
@@ -556,7 +555,7 @@ export default function RealLifeGeological3D({
               onClick={() => setViewMode('block_model')}
               className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all cursor-pointer ${
                 viewMode === 'block_model'
-                  ? 'bg-purple-600 text-white shadow-md'
+                  ? 'bg-[#D48A29] text-[#0B0A09] font-bold'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -640,7 +639,7 @@ export default function RealLifeGeological3D({
             </div>
             <div className="flex justify-between py-1 border-b border-white/5 text-slate-300">
               <span className="text-slate-400">Mn Ore Grade:</span>
-              <span className="font-mono font-bold text-purple-400 text-sm">{selectedCore.mnGrade}</span>
+              <span className="font-mono font-bold text-[#E6A852] text-sm">{selectedCore.mnGrade}</span>
             </div>
             <div className="flex justify-between py-1 border-b border-white/5 text-slate-300">
               <span className="text-slate-400">Fe Impurity:</span>

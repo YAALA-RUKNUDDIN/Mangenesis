@@ -9,7 +9,6 @@ import {
   Truck,
   Activity,
   HelpCircle,
-  Sparkles,
   AlertTriangle,
   TrendingDown,
   Sliders,

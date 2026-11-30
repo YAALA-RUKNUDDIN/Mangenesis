@@ -29,7 +29,7 @@ export default function ProductionForecast() {
 
   // Console filters
   const [selectedPeriod, setSelectedPeriod] = useState('30d');
-  const [selectedModel, setSelectedModel] = useState('prophet_lstm');
+  const [selectedModel, setSelectedModel] = useState('chronos2_lgbm');
 
   // Scenario Simulator Inputs (Section 33)
   const [equipmentAvailability, setEquipmentAvailability] = useState(82); // 60% to 100%
@@ -156,16 +156,17 @@ export default function ProductionForecast() {
             </select>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-[#121824] px-2.5 py-1.5 rounded-[8px] border border-[#243046]">
-            <span className="text-slate-500 text-[10px]">MODEL:</span>
+          <div className="flex items-center gap-1.5 bg-[#151310] px-2.5 py-1.5 rounded-[6px] border border-[#332E28]">
+            <span className="text-[#7D756A] text-[10px]">MODEL:</span>
             <select
               value={selectedModel}
               onChange={(e) => setSelectedModel(e.target.value)}
-              className="bg-[#121824] text-slate-100 focus:outline-none cursor-pointer text-xs font-mono"
+              aria-label="Select Production Forecast AI Model"
+              className="bg-[#151310] text-[#F2EDE4] focus:outline-none cursor-pointer text-xs font-mono"
             >
-              <option value="prophet_lstm" className="bg-[#0D111A] text-slate-100 py-1.5">Prophet + LightGBM Ensemble</option>
-              <option value="sarimax" className="bg-[#0D111A] text-slate-100 py-1.5">SARIMAX with Weather Covariates</option>
-              <option value="lstm" className="bg-[#0D111A] text-slate-100 py-1.5">Deep LSTM Sequence Model</option>
+              <option value="chronos2_lgbm" className="bg-[#12110F] text-[#F2EDE4] py-1.5">Chronos-2 + LightGBM Hybrid (2026)</option>
+              <option value="patchtst_multi" className="bg-[#12110F] text-[#F2EDE4] py-1.5">PatchTST Multivariate Transformer</option>
+              <option value="sarimax_gpm" className="bg-[#12110F] text-[#F2EDE4] py-1.5">SARIMAX-GPM Hydrological Model</option>
             </select>
           </div>
         </div>

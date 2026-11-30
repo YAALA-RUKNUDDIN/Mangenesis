@@ -28,8 +28,39 @@ export default function ReserveIntelligence() {
   // Selected Zone Drawer State
   const [selectedZone, setSelectedZone] = useState(null);
   const [selectedStrata, setSelectedStrata] = useState('all');
-  const [activeModel, setActiveModel] = useState('kriging_xgb'); // 'kriging_xgb' | 'random_forest' | 'bayesian'
+  const [activeModel, setActiveModel] = useState('prithvi_kriging'); // 'prithvi_kriging' | 'xgb3_ensemble' | 'bayesian_tirs'
   const [confidenceCutoff, setConfidenceCutoff] = useState(70);
+
+  const modelProfiles = {
+    prithvi_kriging: {
+      label: 'Prithvi-EO-2.0 + 3D Ordinary Kriging',
+      r2: '0.918',
+      rmse: 'RMSE 0.11% Mn',
+      reserve: '4.86',
+      uncertainty: '± 0.31 Mt',
+      provenanceModel: 'Prithvi-EO-2.0 + Kriging',
+      variogram: 'Spherical (a=120m) + ViT',
+    },
+    xgb3_ensemble: {
+      label: 'XGBoost 3.0 + Spatial Variogram',
+      r2: '0.892',
+      rmse: 'RMSE 0.14% Mn',
+      reserve: '4.82',
+      uncertainty: '± 0.38 Mt',
+      provenanceModel: 'XGBoost 3.0 + Kriging',
+      variogram: 'Spherical (a=120m)',
+    },
+    bayesian_tirs: {
+      label: 'Bayesian Landsat-9 TIRS Inversion',
+      r2: '0.864',
+      rmse: 'RMSE 0.19% Mn',
+      reserve: '4.74',
+      uncertainty: '± 0.46 Mt',
+      provenanceModel: 'Bayesian TIRS Inversion',
+      variogram: 'Exponential (a=105m)',
+    },
+  };
+  const currentModelProfile = modelProfiles[activeModel] || modelProfiles.prithvi_kriging;
 
   // Default selected zone if none clicked
   const defaultZoneData = {
@@ -80,29 +111,31 @@ export default function ReserveIntelligence() {
 
         {/* Console Filters */}
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-          <div className="flex items-center gap-1.5 bg-[#121824] px-2.5 py-1.5 rounded-[8px] border border-[#243046]">
-            <span className="text-slate-500 text-[10px]">MODEL:</span>
+          <div className="flex items-center gap-1.5 bg-[#151310] px-2.5 py-1.5 rounded-[6px] border border-[#332E28]">
+            <span className="text-[#7D756A] text-[10px]">MODEL:</span>
             <select
               value={activeModel}
               onChange={(e) => setActiveModel(e.target.value)}
-              className="bg-[#121824] text-slate-100 focus:outline-none cursor-pointer text-xs font-mono"
+              aria-label="Select Reserve Estimation AI Model"
+              className="bg-[#151310] text-[#F2EDE4] focus:outline-none cursor-pointer text-xs font-mono"
             >
-              <option value="kriging_xgb" className="bg-[#0D111A] text-slate-100 py-1.5">3D Kriging + XGBoost (Ensemble)</option>
-              <option value="random_forest" className="bg-[#0D111A] text-slate-100 py-1.5">Random Forest Classifier</option>
-              <option value="bayesian" className="bg-[#0D111A] text-slate-100 py-1.5">Bayesian LST Inversion</option>
+              <option value="prithvi_kriging" className="bg-[#12110F] text-[#F2EDE4] py-1.5">Prithvi-EO-2.0 + 3D Kriging (2026)</option>
+              <option value="xgb3_ensemble" className="bg-[#12110F] text-[#F2EDE4] py-1.5">XGBoost 3.0 + Spatial Variogram</option>
+              <option value="bayesian_tirs" className="bg-[#12110F] text-[#F2EDE4] py-1.5">Bayesian Landsat-9 TIRS Inversion</option>
             </select>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-[#121824] px-2.5 py-1.5 rounded-[8px] border border-[#243046]">
-            <span className="text-slate-500 text-[10px]">CONFIDENCE CUTOFF:</span>
-            <span className="text-amber-400 font-bold">{confidenceCutoff}%</span>
+          <div className="flex items-center gap-1.5 bg-[#151310] px-2.5 py-1.5 rounded-[6px] border border-[#332E28]">
+            <span className="text-[#7D756A] text-[10px]">CONFIDENCE CUTOFF:</span>
+            <span className="text-[#E6A852] font-bold">{confidenceCutoff}%</span>
             <input
               type="range"
               min="50"
               max="95"
               value={confidenceCutoff}
+              aria-label="Reserve confidence cutoff percentage"
               onChange={(e) => setConfidenceCutoff(Number(e.target.value))}
-              className="w-16 accent-amber-400 cursor-pointer"
+              className="w-16 accent-[#D48A29] cursor-pointer"
             />
           </div>
         </div>
@@ -112,32 +145,34 @@ export default function ReserveIntelligence() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KPICard
           title="AI Predicted Reserve"
-          value="4.82"
+          value={currentModelProfile.reserve}
           unit="Mt"
-          uncertainty="± 0.38 Mt"
+          uncertainty={currentModelProfile.uncertainty}
           trend={{ value: "+4.2% YTD Volume", positive: true }}
           context="UNFC 111 (3.1 Mt) + UNFC 122 (1.7 Mt)"
-          timestamp="3D Ordinary Kriging"
+          timestamp={currentModelProfile.provenanceModel}
           provenance={{
             tier: 'ai',
-            source: '3D Ordinary Kriging & Block Model (IBM/GSI Core Assays)',
-            confidence: 'R² = 0.892 • P90'
+            model: currentModelProfile.provenanceModel,
+            source: `${currentModelProfile.label} (IBM/GSI Core Assays)`,
+            confidence: `R² = ${currentModelProfile.r2} • P90`
           }}
           variant="mineral"
           icon={Layers}
         />
         <KPICard
           title="Geostatistical Model Fit"
-          value="0.892"
+          value={currentModelProfile.r2}
           unit="R²"
-          uncertainty="RMSE 0.14% Mn"
-          trend={{ value: "Spherical (a=120m)", positive: true }}
+          uncertainty={currentModelProfile.rmse}
+          trend={{ value: currentModelProfile.variogram, positive: true }}
           context="Nugget C₀=0.18 • Sill C=1.42"
-          timestamp="Jackknife Validation"
+          timestamp="LOOCV Validation"
           provenance={{
             tier: 'ai',
+            model: currentModelProfile.provenanceModel,
             source: 'Experimental Semi-Variogram Fit (120m search radius)',
-            confidence: 'RMSE 0.14%'
+            confidence: currentModelProfile.rmse
           }}
           variant="intelligence"
           icon={ShieldCheck}

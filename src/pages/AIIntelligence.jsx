@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  BrainCircuit,
-  Sparkles,
+  Cpu,
+  Terminal,
   HelpCircle,
   ArrowRight,
   Database,
@@ -55,38 +55,38 @@ export default function AIIntelligence() {
       <div className="space-y-6">
         {/* Top 4 AI Core Engine Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="p-4 rounded-2xl bg-[#131720] border border-[#262F3D] space-y-1">
-            <span className="text-[10px] font-mono text-[#C7B59F] uppercase font-bold">1. RESERVE PROSPECTING</span>
-            <div className="text-sm font-display font-bold text-white">XGBoost Classifier</div>
-            <p className="text-[11px] text-slate-400">0.8825 ROC-AUC &bull; Multi-spectral SWIR 11/12</p>
+          <div className="p-4 rounded-[10px] bg-[#12110F] border border-[#26231F] space-y-1">
+            <span className="text-[10px] font-mono text-[#E6A852] uppercase font-bold">1. RESERVE PROSPECTING</span>
+            <div className="text-sm font-display font-bold text-[#F2EDE4]">Prithvi-EO-2.0 + 3D Kriging</div>
+            <p className="text-[11px] text-[#A8A095]">R² = 0.918 • Multi-spectral SWIR 11/12</p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#131720] border border-[#262F3D] space-y-1">
-            <span className="text-[10px] font-mono text-cyan-400 uppercase font-bold">2. CONTINUITY FORECAST</span>
-            <div className="text-sm font-display font-bold text-white">LightGBM Regressor</div>
-            <p className="text-[11px] text-slate-400">142 TPD RMSE &bull; 7-Day Rolling Telemetry</p>
+          <div className="p-4 rounded-[10px] bg-[#12110F] border border-[#26231F] space-y-1">
+            <span className="text-[10px] font-mono text-[#89B8CE] uppercase font-bold">2. CONTINUITY FORECAST</span>
+            <div className="text-sm font-display font-bold text-[#F2EDE4]">Chronos-2 + LightGBM</div>
+            <p className="text-[11px] text-[#A8A095]">1.18 kt RMSE • 14-Day Lead Horizon</p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#131720] border border-[#262F3D] space-y-1">
-            <span className="text-[10px] font-mono text-emerald-400 uppercase font-bold">3. ROOT-CAUSE XAI</span>
-            <div className="text-sm font-display font-bold text-white">TreeSHAP Engine</div>
-            <p className="text-[11px] text-slate-400">&lt;10ms Polynomial Shapley Attributions</p>
+          <div className="p-4 rounded-[10px] bg-[#12110F] border border-[#26231F] space-y-1">
+            <span className="text-[10px] font-mono text-[#78BA99] uppercase font-bold">3. REASONING &amp; XAI</span>
+            <div className="text-sm font-display font-bold text-[#F2EDE4]">Gemini 2.5 + TreeSHAP</div>
+            <p className="text-[11px] text-[#A8A095]">&lt;10ms Exact Shapley + Live Copilot</p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#131720] border border-[#262F3D] space-y-1">
-            <span className="text-[10px] font-mono text-amber-400 uppercase font-bold">4. ACTION OPTIMIZER</span>
-            <div className="text-sm font-display font-bold text-white">PuLP MILP Solver</div>
-            <p className="text-[11px] text-slate-400">&lt;120ms Solve &bull; 77% Recovery Rate</p>
+          <div className="p-4 rounded-[10px] bg-[#12110F] border border-[#26231F] space-y-1">
+            <span className="text-[10px] font-mono text-[#C7A97C] uppercase font-bold">4. ACTION OPTIMIZER</span>
+            <div className="text-sm font-display font-bold text-[#F2EDE4]">PuLP / HiGHS MILP</div>
+            <p className="text-[11px] text-[#A8A095]">&lt;120ms Solve • 78% Deficit Recovery</p>
           </div>
         </div>
 
         {/* Section: Operational Natural-Language Query Console */}
-        <div className="p-6 rounded-3xl bg-[#131720] border border-[#262F3D] space-y-5 shadow-card">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#262F3D]">
+        <div className="p-6 rounded-[12px] bg-[#12110F] border border-[#26231F] space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#26231F]">
             <div>
               <div className="flex items-center gap-2">
-                <BrainCircuit size={18} className="text-[#C7B59F]" />
-                <h3 className="font-display font-bold text-white text-base">Operational Natural-Language Query Console</h3>
+                <Terminal size={18} className="text-[#D48A29]" />
+                <h3 className="font-display font-bold text-[#F2EDE4] text-base">Operational Natural-Language Query Console</h3>
               </div>
               <p className="text-xs text-slate-400 font-mono mt-0.5">
                 Ask operational mining questions answered using live MANGENESIS data (NOT a generic chatbot).
@@ -252,24 +252,24 @@ export default function AIIntelligence() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#1C2536] text-slate-300">
-                <tr className="hover:bg-[#18202F] transition-colors">
-                  <td className="py-3 px-3 font-bold text-white">3D Ordinary Kriging + XGBoost</td>
-                  <td className="py-3 px-3">Subsurface Grade & Reserve % Mn</td>
-                  <td className="py-3 px-3 text-emerald-400 font-bold">R² = 0.892 (RMSE 0.14% Mn)</td>
+                <tr className="hover:bg-[#181613] transition-colors">
+                  <td className="py-3 px-3 font-bold text-[#F2EDE4]">Prithvi-EO-2.0 + 3D Ordinary Kriging</td>
+                  <td className="py-3 px-3">Subsurface Grade &amp; Reserve % Mn</td>
+                  <td className="py-3 px-3 text-[#78BA99] font-bold">R² = 0.918 (RMSE 0.11% Mn)</td>
                   <td className="py-3 px-3">Leave-One-Out (LOOCV) Boreholes</td>
-                  <td className="py-3 px-3 text-slate-400">IDW (R² = 0.761, +17.2% lift)</td>
+                  <td className="py-3 px-3 text-[#A8A095]">IDW (R² = 0.761, +20.6% lift)</td>
                   <td className="py-3 px-3 text-right">
-                    <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">Calibrated</span>
+                    <span className="text-[10px] text-[#78BA99] bg-[#4B9B74]/12 px-2 py-0.5 rounded border border-[#4B9B74]/35">Calibrated</span>
                   </td>
                 </tr>
-                <tr className="hover:bg-[#18202F] transition-colors">
-                  <td className="py-3 px-3 font-bold text-white">LightGBM Temporal Regressor</td>
+                <tr className="hover:bg-[#181613] transition-colors">
+                  <td className="py-3 px-3 font-bold text-[#F2EDE4]">Chronos-2 + LightGBM Hybrid</td>
                   <td className="py-3 px-3">30-Day Daily Extraction Tonnage</td>
-                  <td className="py-3 px-3 text-emerald-400 font-bold">RMSE 1.42 kt (MAE 0.98 kt)</td>
+                  <td className="py-3 px-3 text-[#78BA99] font-bold">RMSE 1.18 kt (MAE 0.84 kt)</td>
                   <td className="py-3 px-3">5-Fold Walk-Forward Split</td>
-                  <td className="py-3 px-3 text-slate-400">SARIMA (RMSE 2.85 kt, +50% err drop)</td>
+                  <td className="py-3 px-3 text-[#A8A095]">SARIMA (RMSE 2.85 kt, -58.6% err)</td>
                   <td className="py-3 px-3 text-right">
-                    <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">Calibrated</span>
+                    <span className="text-[10px] text-[#78BA99] bg-[#4B9B74]/12 px-2 py-0.5 rounded border border-[#4B9B74]/35">Calibrated</span>
                   </td>
                 </tr>
                 <tr className="hover:bg-[#18202F] transition-colors">

@@ -7,7 +7,7 @@ import { createFleetSimulation } from './telematics/FleetTrucks';
 import { createSatellitePass } from './satellites/SatellitePass';
 import { createZoneBeacons } from './markers/ZoneBeacon3D';
 import CameraControlsHUD from './controls/CameraControlsHUD';
-import { Activity, ShieldAlert, Sparkles, Navigation } from 'lucide-react';
+import { Activity, ShieldAlert, Layers, Navigation } from 'lucide-react';
 
 /**
  * High-Performance 3D Digital Twin Command Canvas for MANGENESIS.
@@ -327,7 +327,7 @@ export default function MineSceneCanvas({
             <span className="font-semibold text-xs text-white">{hoveredZone.name}</span>
           </div>
           <div className="text-[11px] text-slate-300 flex items-center gap-2">
-            <span className="text-purple-400 font-mono font-bold">{hoveredZone.grade}</span>
+            <span className="text-[#E6A852] font-mono font-bold">{hoveredZone.grade}</span>
             <span className="text-slate-500">•</span>
             <span className="text-slate-400">{hoveredZone.desc}</span>
           </div>
@@ -359,7 +359,7 @@ export default function MineSceneCanvas({
           {/* Live Sensor Metrics */}
           <div className="flex items-center gap-2 p-1.5 px-3 rounded-xl bg-[#0B0F19]/85 backdrop-blur-xl border border-slate-750/70 shadow-2xl pointer-events-auto ml-auto">
             <div className="flex items-center gap-1.5 text-xs text-[#E8DFD1]">
-              <Sparkles size={13} className="text-[#C7B59F]" />
+              <Layers size={13} className="text-[#C7A97C]" />
               <span className="font-mono font-semibold">44.8% Mn Core DP-G01</span>
             </div>
             <span className="text-slate-600">•</span>

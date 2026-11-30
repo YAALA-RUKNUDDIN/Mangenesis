@@ -1,0 +1,21 @@
+{
+  "name": "MANGENESIS — Manganese Reserve & Continuity Intelligence",
+  "short_name": "MANGENESIS",
+  "description": "AI-powered geospatial reserve estimation and 30-day production continuity forecasting for MOIL Limited.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0A09",
+  "theme_color": "#0B0A09",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

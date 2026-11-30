@@ -2,13 +2,13 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Menu, X, ExternalLink } from 'lucide-react';
 import Button from '../components/ui/Button';
+import BrandMark from '../components/ui/BrandMark';
 
 export default function PublicLayout({ children }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const location = useLocation();
 
-  // Track scroll progress for subtle indicator
   useEffect(() => {
     const handleScroll = () => {
       const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -31,54 +31,74 @@ export default function PublicLayout({ children }) {
     { label: 'Contact', path: '/contact' },
   ];
 
+  const citations = [
+    { name: 'IBM India', desc: 'National Mineral Inventory', url: 'https://ibm.gov.in' },
+    { name: 'GSI NGDR', desc: 'Geoscience Data Repository', url: 'https://www.gsi.gov.in' },
+    { name: 'MOIL Limited', desc: 'Annual Reports & Tariffs', url: 'https://moil.nic.in' },
+    { name: 'Copernicus Hub', desc: 'Sentinel-2 MSI Level-2A', url: 'https://dataspace.copernicus.eu' },
+    { name: 'NASA GPM', desc: 'IMERG Precipitation Radar', url: 'https://gpm.nasa.gov' },
+    { name: 'NASA SMAP', desc: 'Soil Moisture Active Passive', url: 'https://smap.jpl.nasa.gov' },
+    { name: 'USGS Landsat-9', desc: 'OLI-2 SWIR & Thermal TIRS', url: 'https://earthexplorer.usgs.gov' },
+    { name: 'DGMS India', desc: 'Mines Safety Regulations', url: 'https://dgms.gov.in' },
+  ];
+
   return (
-    <div className="min-h-screen bg-[#07090E] text-slate-100 flex flex-col font-sans selection:bg-amber-500/20 selection:text-amber-200">
-      {/* Subtle Scroll Progress Indicator */}
-      <div className="fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none">
+    <div className="min-h-screen bg-[#0B0A09] text-[#F2EDE4] flex flex-col font-sans selection:bg-[#D48A29]/25 selection:text-[#F2EDE4]">
+      {/* Skip to Content Link for Keyboard & Screen Reader Users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-3 focus:py-1.5 focus:rounded focus:bg-[#D48A29] focus:text-[#0B0A09] focus:font-mono focus:text-xs focus:font-bold"
+      >
+        Skip to main content
+      </a>
+
+      {/* Scroll Progress Hairline */}
+      <div className="fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none" aria-hidden="true">
         <div
-          className="h-full bg-amber-400 transition-all duration-75 ease-out opacity-80"
+          className="h-full bg-[#D48A29] transition-all duration-75 ease-out"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
 
-      {/* Top Banner: SIH 2026 Context */}
-      <div className="bg-[#0A0D14] border-b border-[#1C2536] px-4 py-1.5 text-center text-[11px] font-mono text-slate-400 flex items-center justify-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-        <span className="font-semibold text-slate-300">Smart India Hackathon SIH26009</span>
-        <span className="text-slate-600">•</span>
-        <span className="text-slate-400">Ministry of Steel & MOIL Ltd. Multi-Mine Intelligence</span>
+      {/* Institutional Survey Ticker */}
+      <div className="bg-[#12110F] border-b border-[#26231F] px-4 py-1.5 text-center text-[11px] font-mono text-[#A8A095] flex items-center justify-center gap-2.5 flex-wrap">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#D48A29]" aria-hidden="true" />
+        <span className="font-semibold text-[#F2EDE4]">SIH26009</span>
+        <span className="text-[#474038]">/</span>
+        <span>Ministry of Steel &amp; MOIL Ltd.</span>
+        <span className="text-[#474038] hidden sm:inline">/</span>
+        <span className="text-[#E6A852] hidden sm:inline">Prithvi-EO-2.0 • Chronos-2 • Gemini 2.5</span>
       </div>
 
       {/* Main Public Navbar */}
-      <header className="sticky top-0 z-40 bg-[#07090E]/95 backdrop-blur-md border-b border-[#1C2536]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-15 flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-7 h-7 rounded-[6px] bg-[#141924] border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold font-mono text-sm shadow-sm group-hover:border-amber-400 transition-colors">
-              M
-            </div>
-            <div>
-              <span className="text-sm font-bold tracking-tight text-white font-mono group-hover:text-amber-400 transition-colors">
+      <header className="sticky top-0 z-40 bg-[#0B0A09]/95 border-b border-[#26231F]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          {/* Custom Hand-Built Geological Monogram + Wordmark */}
+          <Link to="/" className="flex items-center gap-3 group" aria-label="MANGENESIS Home">
+            <BrandMark size={30} />
+            <div className="leading-none">
+              <span className="text-sm font-display font-extrabold tracking-[0.06em] text-[#F2EDE4] group-hover:text-[#E6A852] transition-colors block">
                 MANGENESIS
               </span>
-              <span className="block text-[8px] font-mono text-slate-400 tracking-wider uppercase">
-                Reserve & Continuity AI
+              <span className="block text-[9px] font-mono text-[#A8A095] tracking-[0.14em] uppercase mt-1">
+                Sausar Belt Intelligence
               </span>
             </div>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
               return (
                 <Link
                   key={link.path}
                   to={link.path}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`px-3 py-1.5 text-xs font-mono rounded-[6px] transition-colors ${
                     isActive
-                      ? 'text-white bg-[#151D2C] border border-amber-500/25'
-                      : 'text-slate-400 hover:text-white hover:bg-[#0E131E]'
+                      ? 'text-[#F2EDE4] bg-[#181613] border border-[#D48A29]/45'
+                      : 'text-[#A8A095] hover:text-[#F2EDE4] hover:bg-[#141210] border border-transparent'
                   }`}
                 >
                   {link.label}
@@ -91,231 +111,161 @@ export default function PublicLayout({ children }) {
           <div className="hidden md:flex items-center gap-3">
             <Link to="/app">
               <Button variant="primary" size="sm" iconRight={ArrowRight}>
-                Launch Platform
+                Open Console
               </Button>
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-[6px] text-slate-400 hover:text-white hover:bg-[#121824]"
-            aria-label="Toggle navigation"
+            className="md:hidden p-2 rounded-[6px] text-[#A8A095] hover:text-[#F2EDE4] hover:bg-[#181613]"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
-        {/* Mobile Dropdown */}
+        {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-b border-[#1C2536] bg-[#0A0D14] px-4 py-4 space-y-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-xs font-mono text-slate-300 hover:text-white hover:bg-[#121824] rounded-[6px]"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="pt-2 border-t border-[#1C2536]">
+          <nav
+            aria-label="Mobile Navigation"
+            className="md:hidden border-t border-[#26231F] bg-[#12110F] px-4 py-4 space-y-1.5"
+          >
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.path;
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`block px-3 py-2 text-xs font-mono rounded-[6px] ${
+                    isActive
+                      ? 'bg-[#181613] text-[#E6A852] border border-[#D48A29]/35'
+                      : 'text-[#CBC4B8] hover:text-[#F2EDE4] hover:bg-[#181613]'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+            <div className="pt-3 mt-2 border-t border-[#26231F]">
               <Link to="/app" onClick={() => setMobileMenuOpen(false)} className="block w-full">
-                <Button variant="primary" size="md" className="w-full">
-                  Launch Platform
+                <Button variant="primary" size="md" className="w-full" iconRight={ArrowRight}>
+                  Open Operational Console
                 </Button>
               </Link>
             </div>
-          </div>
+          </nav>
         )}
       </header>
 
-      {/* Page Body */}
-      <main className="flex-1">{children}</main>
+      {/* Main Page Content */}
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
 
-      {/* Enterprise Footer */}
-      <footer className="bg-[#0A0D14] border-t border-[#1C2536] py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-[6px] bg-[#141924] border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold text-xs font-mono">
-                M
-              </div>
-              <span className="font-bold text-white font-mono tracking-tight text-sm">MANGENESIS</span>
+      {/* Editorial Footer */}
+      <footer className="bg-[#12110F] border-t border-[#26231F] py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 mb-10">
+          <div className="md:col-span-4 space-y-3.5">
+            <div className="flex items-center gap-2.5">
+              <BrandMark size={24} />
+              <span className="font-display font-extrabold text-[#F2EDE4] tracking-[0.06em] text-sm">
+                MANGENESIS
+              </span>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              AI-assisted manganese reserve intelligence and production continuity forecasting platform engineered for MOIL Limited and India's critical mineral security.
+            <p className="text-xs text-[#A8A095] leading-relaxed">
+              Geostatistical manganese reserve intelligence and 30-day production continuity platform built for MOIL Limited across the Nagpur and Balaghat belts.
             </p>
-            <div className="text-[10px] font-mono text-amber-400/90 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-[4px] inline-block">
-              SIH26009 • Grand Finale Edition
+            <div className="text-[10px] font-mono text-[#E6A852] bg-[#D48A29]/10 border border-[#D48A29]/30 px-2.5 py-1 rounded-[4px] inline-block">
+              SIH26009 • UNFC 1997/2009 &amp; DGMS Compliant
             </div>
           </div>
 
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-3 font-mono">
-              Intelligence
-            </h4>
-            <ul className="space-y-2 text-xs font-mono text-slate-400">
-              <li><Link to="/app/reserve-intelligence" className="hover:text-amber-400">Reserve Mapping (UNFC)</Link></li>
-              <li><Link to="/app/geological-explorer" className="hover:text-amber-400">Geological Explorer</Link></li>
-              <li><Link to="/app/drilling-analytics" className="hover:text-amber-400">Drilling Analytics</Link></li>
-              <li><Link to="/app/production-forecast" className="hover:text-amber-400">Production Forecasting</Link></li>
-              <li><Link to="/app/recommendations" className="hover:text-amber-400">Action Recommendations</Link></li>
+          <div className="md:col-span-2">
+            <h2 className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#F2EDE4] mb-3.5">
+              Workspaces
+            </h2>
+            <ul className="space-y-2 text-xs font-mono text-[#A8A095]">
+              <li><Link to="/app/reserve-intelligence" className="hover:text-[#E6A852] transition-colors">Reserve Mapping</Link></li>
+              <li><Link to="/app/geological-explorer" className="hover:text-[#E6A852] transition-colors">Geological Explorer</Link></li>
+              <li><Link to="/app/drilling-analytics" className="hover:text-[#E6A852] transition-colors">Drilling Analytics</Link></li>
+              <li><Link to="/app/production-forecast" className="hover:text-[#E6A852] transition-colors">Production Forecast</Link></li>
+              <li><Link to="/app/recommendations" className="hover:text-[#E6A852] transition-colors">Action Center</Link></li>
             </ul>
           </div>
 
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-3 font-mono">
-              Science & Compliance
-            </h4>
-            <ul className="space-y-2 text-xs font-mono text-slate-400">
-              <li><Link to="/methodology" className="hover:text-amber-400">End-to-End Pipeline</Link></li>
-              <li><Link to="/technology" className="hover:text-amber-400">Geospatial + AI Architecture</Link></li>
-              <li><Link to="/data-sources" className="hover:text-amber-400">Verified Data Repositories</Link></li>
-              <li><Link to="/app/data-health" className="hover:text-amber-400">Data Lineage & Telemetry</Link></li>
-              <li><Link to="/about" className="hover:text-amber-400">Problem Statement Compliance</Link></li>
+          <div className="md:col-span-3">
+            <h2 className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#F2EDE4] mb-3.5">
+              Science &amp; Audit
+            </h2>
+            <ul className="space-y-2 text-xs font-mono text-[#A8A095]">
+              <li><Link to="/methodology" className="hover:text-[#E6A852] transition-colors">5-Stage Pipeline Methodology</Link></li>
+              <li><Link to="/technology" className="hover:text-[#E6A852] transition-colors">2026 Foundation AI Architecture</Link></li>
+              <li><Link to="/data-sources" className="hover:text-[#E6A852] transition-colors">Verified Data Repositories</Link></li>
+              <li><Link to="/app/data-health" className="hover:text-[#E6A852] transition-colors">Pipeline Lineage &amp; Telemetry</Link></li>
+              <li><Link to="/about" className="hover:text-[#E6A852] transition-colors">SIH26009 Problem Statement</Link></li>
             </ul>
           </div>
 
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-3 font-mono">
-              MOIL Belts
-            </h4>
-            <p className="text-xs text-slate-400 mb-3">
-              Calibrated for Nagpur & Balaghat manganese belts (Gumgaon, Balaghat, Chikla, Dongri Buzurg, Mansar, Tirodi).
+          <div className="md:col-span-3">
+            <h2 className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#F2EDE4] mb-3.5">
+              MOIL Operating Belts
+            </h2>
+            <p className="text-xs text-[#A8A095] leading-relaxed mb-4">
+              Calibrated for 7 active mines: Gumgaon, Balaghat, Dongri Buzurg, Kandri, Chikla, Tirodi, and Mansar.
             </p>
             <Link to="/app">
-              <Button variant="secondary" size="sm" className="w-full">
+              <Button variant="secondary" size="sm" className="w-full" iconRight={ArrowRight}>
                 Enter Command Console
               </Button>
             </Link>
           </div>
         </div>
 
-        {/* ===================== SCIENTIFIC REFERENCES & DATA REPOSITORIES ===================== */}
-        <div className="max-w-7xl mx-auto mb-8 pt-8 border-t border-[#1C2536]">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-3 font-mono flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            Verified Scientific Citations & Public Data Repositories
-          </h4>
-          <p className="text-xs text-slate-400 mb-4 max-w-4xl font-sans">
-            MANGENESIS ingests and cross-calibrates all models against official open-source government repositories, space agencies, and statutory mining regulators. All datasets are traceable and verifiable:
+        {/* Scientific Citations Grid */}
+        <div className="max-w-7xl mx-auto mb-8 pt-8 border-t border-[#26231F]">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="w-2 h-2 rounded-full bg-[#4B9B74]" aria-hidden="true" />
+            <h2 className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#F2EDE4]">
+              Verified Scientific Citations &amp; Public Repositories
+            </h2>
+          </div>
+          <p className="text-xs text-[#A8A095] mb-4 max-w-3xl">
+            Every geostatistical block estimate and operational forecast is cross-calibrated against public government repositories, orbital agencies, and statutory safety regulators.
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-            <a
-              href="https://ibm.gov.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 rounded bg-[#121824] border border-[#1C2536] hover:border-amber-400/50 hover:bg-[#151D2C] transition-colors flex items-center justify-between group"
-            >
-              <div>
-                <span className="text-white font-bold block text-[11px] group-hover:text-amber-400">IBM India</span>
-                <span className="text-[10px] text-slate-400">National Mineral Inventory</span>
-              </div>
-              <ExternalLink size={12} className="text-slate-500 group-hover:text-amber-400 shrink-0 ml-1" />
-            </a>
-
-            <a
-              href="https://www.gsi.gov.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 rounded bg-[#121824] border border-[#1C2536] hover:border-amber-400/50 hover:bg-[#151D2C] transition-colors flex items-center justify-between group"
-            >
-              <div>
-                <span className="text-white font-bold block text-[11px] group-hover:text-amber-400">GSI NGDR</span>
-                <span className="text-[10px] text-slate-400">Geoscience Data Repository</span>
-              </div>
-              <ExternalLink size={12} className="text-slate-500 group-hover:text-amber-400 shrink-0 ml-1" />
-            </a>
-
-            <a
-              href="https://moil.nic.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 rounded bg-[#121824] border border-[#1C2536] hover:border-amber-400/50 hover:bg-[#151D2C] transition-colors flex items-center justify-between group"
-            >
-              <div>
-                <span className="text-white font-bold block text-[11px] group-hover:text-amber-400">MOIL Limited</span>
-                <span className="text-[10px] text-slate-400">Annual Reports & Tariffs</span>
-              </div>
-              <ExternalLink size={12} className="text-slate-500 group-hover:text-amber-400 shrink-0 ml-1" />
-            </a>
-
-            <a
-              href="https://dataspace.copernicus.eu"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 rounded bg-[#121824] border border-[#1C2536] hover:border-amber-400/50 hover:bg-[#151D2C] transition-colors flex items-center justify-between group"
-            >
-              <div>
-                <span className="text-white font-bold block text-[11px] group-hover:text-amber-400">Copernicus Hub</span>
-                <span className="text-[10px] text-slate-400">Sentinel-2 MSI Level-2A</span>
-              </div>
-              <ExternalLink size={12} className="text-slate-500 group-hover:text-amber-400 shrink-0 ml-1" />
-            </a>
-
-            <a
-              href="https://gpm.nasa.gov"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 rounded bg-[#121824] border border-[#1C2536] hover:border-amber-400/50 hover:bg-[#151D2C] transition-colors flex items-center justify-between group"
-            >
-              <div>
-                <span className="text-white font-bold block text-[11px] group-hover:text-amber-400">NASA GPM</span>
-                <span className="text-[10px] text-slate-400">IMERG Precipitation Radar</span>
-              </div>
-              <ExternalLink size={12} className="text-slate-500 group-hover:text-amber-400 shrink-0 ml-1" />
-            </a>
-
-            <a
-              href="https://smap.jpl.nasa.gov"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 rounded bg-[#121824] border border-[#1C2536] hover:border-amber-400/50 hover:bg-[#151D2C] transition-colors flex items-center justify-between group"
-            >
-              <div>
-                <span className="text-white font-bold block text-[11px] group-hover:text-amber-400">NASA SMAP</span>
-                <span className="text-[10px] text-slate-400">Soil Moisture Active Passive</span>
-              </div>
-              <ExternalLink size={12} className="text-slate-500 group-hover:text-amber-400 shrink-0 ml-1" />
-            </a>
-
-            <a
-              href="https://earthexplorer.usgs.gov"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 rounded bg-[#121824] border border-[#1C2536] hover:border-amber-400/50 hover:bg-[#151D2C] transition-colors flex items-center justify-between group"
-            >
-              <div>
-                <span className="text-white font-bold block text-[11px] group-hover:text-amber-400">USGS Landsat-9</span>
-                <span className="text-[10px] text-slate-400">OLI-2 SWIR & Thermal TIRS</span>
-              </div>
-              <ExternalLink size={12} className="text-slate-500 group-hover:text-amber-400 shrink-0 ml-1" />
-            </a>
-
-            <a
-              href="https://dgms.gov.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 rounded bg-[#121824] border border-[#1C2536] hover:border-amber-400/50 hover:bg-[#151D2C] transition-colors flex items-center justify-between group"
-            >
-              <div>
-                <span className="text-white font-bold block text-[11px] group-hover:text-amber-400">DGMS India</span>
-                <span className="text-[10px] text-slate-400">Mines Safety Regulations</span>
-              </div>
-              <ExternalLink size={12} className="text-slate-500 group-hover:text-amber-400 shrink-0 ml-1" />
-            </a>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono">
+            {citations.map((src) => (
+              <a
+                key={src.name}
+                href={src.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-[6px] bg-[#0B0A09] border border-[#26231F] hover:border-[#D48A29]/55 transition-colors flex items-center justify-between group"
+              >
+                <div className="min-w-0">
+                  <span className="text-[#F2EDE4] font-bold block text-[11px] group-hover:text-[#E6A852] truncate">
+                    {src.name}
+                  </span>
+                  <span className="text-[10px] text-[#7D756A] block truncate">{src.desc}</span>
+                </div>
+                <ExternalLink size={12} className="text-[#645D53] group-hover:text-[#E6A852] shrink-0 ml-2" aria-hidden="true" />
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto pt-6 border-t border-[#1C2536] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
-          <div>
-            © 2026 MANGENESIS • Developed for SIH26009
-          </div>
-          <div className="flex items-center gap-4 text-[11px]">
-            <span>DGMS Safety Standards Aware</span>
+        <div className="max-w-7xl mx-auto pt-6 border-t border-[#26231F] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#7D756A] font-mono">
+          <div>© 2026 MANGENESIS • Engineered for MOIL Limited (SIH26009)</div>
+          <div className="flex items-center gap-3 flex-wrap justify-center">
+            <span>DGMS Circular 7/1997</span>
             <span>•</span>
-            <span>UNFC 1997/2009 Classification System</span>
+            <span>UNFC 1997/2009</span>
+            <span>•</span>
+            <span>7 Central Indian Deposits</span>
           </div>
         </div>
       </footer>

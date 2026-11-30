@@ -12,7 +12,6 @@ import {
   Download,
   Sliders,
   CheckCircle2,
-  Sparkles,
   ArrowRight,
   ShieldCheck,
   Zap,
@@ -354,7 +353,7 @@ export default function ROIDashboard() {
         'Ground-truth calibration at MOIL Gumgaon Manganese Mine, Nagpur. Space telemetry fusion and AI model validation against physical drill assays.',
       milestones: [
         'Multispectral Sentinel-2 & Landsat-9 band index calibration over Gumgaon Sector A-12',
-        'Physical drill core DP-G01 assay alignment (44.8% Mn grade vs 96% AI confidence)',
+        'Physical drill core DP-G01 assay alignment (44.8% Mn grade, XGBoost ROC-AUC: 0.8825)',
         'XGBoost & LightGBM shortfall prediction trained with 94.2% historical accuracy',
         'Multi-channel early warning alert pipeline (SMS, Email, Push)',
       ],
